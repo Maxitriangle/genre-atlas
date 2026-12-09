@@ -1,9 +1,14 @@
 # Reprise — état au 09/12/2026 (v0.30.0)
 
-**État au 09/12/2026** :
+**Où on s'est arrêté (09/12/2026 ; Maxime : « on arrête là pour aujourd'hui »)** :
 - **v0.30.0 publiée et installée** : tempo retiré, page légale complétée, dons. **Les dons sont actifs.** Maxime a créé https://ko-fi.com/everygenre, saisi l'adresse dans Genres → Settings et fait un don de test qui a fonctionné ; `/support/` est en ligne. Le montant mensuel n'est pas saisi : la page montre les objectifs sans jauge. Bio Ko-fi rédigée en anglais pour lui (projet personnel, une personne, gratuit et sans pub, curation des genres vides ; objectif affiché : 30 € par mois pour l'hébergement).
 - **Reste côté Maxime** : saisir le montant reçu par mois quand il y aura de vrais donateurs (le don de test ne compte pas) ; s'inscrire gratuitement chez MetaBrainz (offre « non-profit »).
-- **Ensuite** : faire le point dans un mois environ sur les comptes, les suggestions et les dons (objectif proposé : 1 à 2 % des visiteurs créent un compte).
+- **Ensuite** : faire le point vers début janvier 2027 sur les comptes, les suggestions et les dons (objectif proposé : 1 à 2 % des visiteurs créent un compte, soit 6 à 12 par mois sur environ 600 visiteurs uniques). Rien d'autre n'est en cours.
+- **Décisions à respecter** :
+  - plus d'import de masse via Deezer ou YouTube (Maxime) ; donc pas de remplacement de l'API Deezer ni de la recherche YouTube pour l'instant ;
+  - pour rester dans les conditions de YouTube, Deezer et MusicBrainz avec les dons : pas de publicité ni de sponsoring, rien de réservé aux donateurs, site gratuit et identique pour tous ;
+  - si le site devient très gros : remplacer les liens Deezer par des liens de recherche, et revoir MusicBrainz (offre payante dès un usage commercial).
+- **Outils, pour la session suivante** : le serveur GitHub MCP n'est plus disponible dans ces sessions ; passer par `gh api` (REST) pour les PR, par exemple `gh api repos/Maxitriangle/genre-atlas/pulls -f title=… -f head=… -f base=main -f body=…`.
 
 **Publié** :
 - v0.25.0 (14/11/2026) : les artistes élargis couvrent les 15 familles et tuiles (24 160 artistes, 352 genres encore sans artiste). Étapes : v0.22.0 à v0.25.0.
@@ -11,7 +16,7 @@
 - v0.27.0 : page d'un genre avec LISTEN · SAVE · SUGGEST en tête, une seule section ARTISTS, invitation à créer un compte.
 - v0.28.0 : menu et page ABOUT.
 - v0.29.0 : My atlas (familles dépliables, DISCOVER, réglages repliés), installée.
-- v0.30.0 (PR #45), installée : tempo retiré partout ; page légale complétée (YouTube, licence MusicBrainz) ; **dons par Ko-fi** (dormants tant que Maxime n'a pas saisi son adresse Ko-fi dans Genres → Settings). Voir « Dons et licences » et « Dons : la mise en place ».
+- v0.30.0 (PR #45), installée : tempo retiré partout ; page légale complétée (YouTube, licence MusicBrainz) ; **dons par Ko-fi, actifs** depuis le 09/12/2026 (https://ko-fi.com/everygenre). Voir « Dons et licences » et « Dons : la mise en place ».
 - Détails dans la dernière section, « Améliorations UX ».
 
 **Mis de côté par Maxime, à ne pas relancer sans sa demande** : Genre City (le mini-jeu) ; la connexion Google et Facebook (prête, mais pas de clés, donc aucun bouton ; `docs/connexion-google-facebook.md`) ; rendre la page ABOUT éditable dans WordPress (« on verra plus tard », idée notée dans la section v0.28.0) ; remplacer le logo « GENRE » par « EVERY GENRE » (proposé, pas tranché).
