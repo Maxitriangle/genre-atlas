@@ -1,15 +1,9 @@
-# Reprise — état au 25/11/2026 (v0.30.0)
+# Reprise — état au 09/12/2026 (v0.30.0)
 
-**Où on s'est arrêté (25/11/2026, soir ; Maxime : « je dois arrêter, on reprendra ici »)** :
-- **v0.30.0 est sur la branche `claude/dazzling-shannon-x50md9`, pas encore sur `main`.** Elle contient :
-  1. le tempo retiré partout ;
-  2. la page légale complétée (conditions de YouTube, licence MusicBrainz) ;
-  3. les dons par Ko-fi.
-- Banc de test **vert (112/112, aucune erreur PHP)**, fini juste après l'arrêt ; **PR v0.30.0 ouverte (#45)**. **En reprenant** : Maxime fusionne, lance Release et met à jour l'extension. Rien à réimporter.
-- **Ensuite, côté Maxime** (« on fera ça plus tard ») :
-  - créer sa page Ko-fi et saisir son adresse dans Genres → Settings → Donations ; tant que ce champ est vide, rien sur les dons ne s'affiche ;
-  - s'inscrire gratuitement chez MetaBrainz (offre « non-profit »).
-- **Puis** : mesurer comptes, suggestions et dons environ un mois après (objectif proposé : 1 à 2 % des visiteurs créent un compte). Détails dans les sections « Dons et licences », « Dons : la mise en place » et « Tempo retiré ».
+**État au 09/12/2026** :
+- **v0.30.0 publiée et installée** : tempo retiré, page légale complétée, dons. **Les dons sont actifs.** Maxime a créé https://ko-fi.com/everygenre, saisi l'adresse dans Genres → Settings et fait un don de test qui a fonctionné ; `/support/` est en ligne. Le montant mensuel n'est pas saisi : la page montre les objectifs sans jauge. Bio Ko-fi rédigée en anglais pour lui (projet personnel, une personne, gratuit et sans pub, curation des genres vides ; objectif affiché : 30 € par mois pour l'hébergement).
+- **Reste côté Maxime** : saisir le montant reçu par mois quand il y aura de vrais donateurs (le don de test ne compte pas) ; s'inscrire gratuitement chez MetaBrainz (offre « non-profit »).
+- **Ensuite** : faire le point dans un mois environ sur les comptes, les suggestions et les dons (objectif proposé : 1 à 2 % des visiteurs créent un compte).
 
 **Publié** :
 - v0.25.0 (14/11/2026) : les artistes élargis couvrent les 15 familles et tuiles (24 160 artistes, 352 genres encore sans artiste). Étapes : v0.22.0 à v0.25.0.
@@ -17,7 +11,7 @@
 - v0.27.0 : page d'un genre avec LISTEN · SAVE · SUGGEST en tête, une seule section ARTISTS, invitation à créer un compte.
 - v0.28.0 : menu et page ABOUT.
 - v0.29.0 : My atlas (familles dépliables, DISCOVER, réglages repliés), installée.
-- **v0.30.0, PR #45 ouverte** : tempo retiré partout ; page légale complétée (YouTube, licence MusicBrainz) ; **dons par Ko-fi** (dormants tant que Maxime n'a pas saisi son adresse Ko-fi dans Genres → Settings). Voir « Dons et licences » et « Dons : la mise en place ».
+- v0.30.0 (PR #45), installée : tempo retiré partout ; page légale complétée (YouTube, licence MusicBrainz) ; **dons par Ko-fi** (dormants tant que Maxime n'a pas saisi son adresse Ko-fi dans Genres → Settings). Voir « Dons et licences » et « Dons : la mise en place ».
 - Détails dans la dernière section, « Améliorations UX ».
 
 **Mis de côté par Maxime, à ne pas relancer sans sa demande** : Genre City (le mini-jeu) ; la connexion Google et Facebook (prête, mais pas de clés, donc aucun bouton ; `docs/connexion-google-facebook.md`) ; rendre la page ABOUT éditable dans WordPress (« on verra plus tard », idée notée dans la section v0.28.0) ; remplacer le logo « GENRE » par « EVERY GENRE » (proposé, pas tranché).
