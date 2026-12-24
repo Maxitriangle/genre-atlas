@@ -1,11 +1,13 @@
 # Reprise — état au 09/12/2026 (v0.30.0)
 
-**Où on s'est arrêté (09/12/2026 ; Maxime : « on arrête là pour aujourd'hui »)** :
-- **v0.30.0 publiée et installée** : tempo retiré, page légale complétée, dons. **Les dons sont actifs.** Maxime a créé https://ko-fi.com/everygenre, saisi l'adresse dans Genres → Settings et fait un don de test qui a fonctionné ; `/support/` est en ligne. Le montant mensuel n'est pas saisi : la page montre les objectifs sans jauge. Bio Ko-fi rédigée en anglais pour lui (projet personnel, une personne, gratuit et sans pub, curation des genres vides ; objectif affiché : 30 € par mois pour l'hébergement).
-- **Reste côté Maxime** : saisir le montant reçu par mois quand il y aura de vrais donateurs (le don de test ne compte pas) ; s'inscrire gratuitement chez MetaBrainz (offre « non-profit »).
+*Relue le 24/12/2026 : informations personnelles retirées, points périmés corrigés. « Maxitriangle » désigne le propriétaire du projet.*
+
+**Où on s'est arrêté (09/12/2026 ; Maxitriangle : « on arrête là pour aujourd'hui »)** :
+- **v0.30.0 publiée et installée** : tempo retiré, page légale complétée, dons. **Les dons sont actifs.** Maxitriangle a créé https://ko-fi.com/everygenre, saisi l'adresse dans Genres → Settings et fait un don de test qui a fonctionné ; `/support/` est en ligne. Le montant mensuel n'est pas saisi : la page montre les objectifs sans jauge. Bio Ko-fi rédigée en anglais pour lui (projet personnel, une personne, gratuit et sans pub, curation des genres vides ; objectif affiché : 30 € par mois pour l'hébergement).
+- **Reste côté Maxitriangle** : saisir le montant reçu par mois quand il y aura de vrais donateurs (le don de test ne compte pas) ; s'inscrire gratuitement chez MetaBrainz (offre « non-profit »).
 - **Ensuite** : faire le point vers début janvier 2027 sur les comptes, les suggestions et les dons (objectif proposé : 1 à 2 % des visiteurs créent un compte, soit 6 à 12 par mois sur environ 600 visiteurs uniques). Rien d'autre n'est en cours.
 - **Décisions à respecter** :
-  - plus d'import de masse via Deezer ou YouTube (Maxime) ; donc pas de remplacement de l'API Deezer ni de la recherche YouTube pour l'instant ;
+  - plus d'import de masse via Deezer ou YouTube (Maxitriangle) ; donc pas de remplacement de l'API Deezer ni de la recherche YouTube pour l'instant ;
   - pour rester dans les conditions de YouTube, Deezer et MusicBrainz avec les dons : pas de publicité ni de sponsoring, rien de réservé aux donateurs, site gratuit et identique pour tous ;
   - si le site devient très gros : remplacer les liens Deezer par des liens de recherche, et revoir MusicBrainz (offre payante dès un usage commercial).
 - **Outils, pour la session suivante** : le serveur GitHub MCP n'est plus disponible dans ces sessions ; passer par `gh api` (REST) pour les PR, par exemple `gh api repos/Maxitriangle/genre-atlas/pulls -f title=… -f head=… -f base=main -f body=…`.
@@ -19,9 +21,9 @@
 - v0.30.0 (PR #45), installée : tempo retiré partout ; page légale complétée (YouTube, licence MusicBrainz) ; **dons par Ko-fi, actifs** depuis le 09/12/2026 (https://ko-fi.com/everygenre). Voir « Dons et licences » et « Dons : la mise en place ».
 - Détails dans la dernière section, « Améliorations UX ».
 
-**Mis de côté par Maxime, à ne pas relancer sans sa demande** : Genre City (le mini-jeu) ; la connexion Google et Facebook (prête, mais pas de clés, donc aucun bouton ; `docs/connexion-google-facebook.md`) ; rendre la page ABOUT éditable dans WordPress (« on verra plus tard », idée notée dans la section v0.28.0) ; remplacer le logo « GENRE » par « EVERY GENRE » (proposé, pas tranché).
+**Mis de côté par Maxitriangle, à ne pas relancer sans sa demande** : Genre City (le mini-jeu) ; la connexion Google et Facebook (prête, mais pas de clés, donc aucun bouton ; `docs/connexion-google-facebook.md`) ; rendre la page ABOUT éditable dans WordPress (« on verra plus tard », idée notée dans la section v0.28.0) ; remplacer le logo « GENRE » par « EVERY GENRE » (proposé, pas tranché).
 
-**Direction depuis le 28/10/2026** : faire entendre la musique et bâtir une communauté, avant de faire venir du monde. Voir « Recul sur le projet » plus bas : la critique, les propositions A à G et les priorités de Maxime (**A** écoute, **D** ma carte, **E** débats, **F** raisons de revenir). **Le point A, l'expérience mobile et les comptes (v0.21.0) sont faits.** Écoute en entier par la plateforme de chacun : Deezer fermé, Spotify limité à 5 comptes, YouTube Music rien ; Apple Music possible pour ses abonnés (99 $ par an), Tidal à vérifier (section « Titres entiers sur YouTube »).
+**Direction depuis le 28/10/2026** : faire entendre la musique et bâtir une communauté, avant de faire venir du monde. Voir « Recul sur le projet » plus bas : la critique, les propositions A à G et les priorités de Maxitriangle (**A** écoute, **D** ma carte, **E** débats, **F** raisons de revenir). **Le point A, l'expérience mobile et les comptes (v0.21.0) sont faits.** Écoute en entier par la plateforme de chacun : Deezer fermé, Spotify limité à 5 comptes, YouTube Music rien ; Apple Music possible pour ses abonnés (99 $ par an), Tidal à vérifier (section « Titres entiers sur YouTube »).
 
 **Pour reprendre** : lire « Où on en est » et « Ce qui attend », puis les dernières sections, à partir de « Recul sur le projet ».
 
@@ -33,18 +35,20 @@ Ce fichier est chronologique : les sections les plus récentes sont **en bas**, 
 - **Fiche genre** à sa propre adresse `/about/`. Elle comporte :
   - le texte (introduction Wikipedia pour 1 308 genres, créditée CC BY-SA 4.0 ; un texte écrit à la main n'est jamais remplacé) ;
   - la lignée ;
-  - les artistes (type `ga_artist`, 24 160 artistes depuis v0.25.0, jusqu'à 100 par genre : 8 essentiels puis MORE ARTISTS ; 4 036 photos tramées livrées dans `genre-atlas/assets/masks/`, pour les essentiels choisis à la main) ;
-  - l'écoute (LISTEN) : une chanson par artiste clé quand elle existe (1 520 genres ont au moins un titre), plus un **exemple d'écoute** YouTube pour les genres sans artiste qui chante, une fois validé par Maxime ;
+  - une seule section ARTISTS (type `ga_artist`, 24 160 artistes depuis v0.25.0, jusqu'à 100 par genre : 8 essentiels en cartes, les autres derrière SHOW ALL ; 4 036 photos tramées livrées dans `genre-atlas/assets/masks/`, pour les essentiels choisis à la main) ;
+  - l'écoute : ▶ LISTEN en tête de page, et une chanson par artiste quand elle existe, plus un **exemple d'écoute** YouTube pour les genres sans artiste qui chante, une fois validé par Maxitriangle ;
   - les sources.
-- **Le son** (v0.18 à v0.20). Une **barre de lecture** hors de la page continue de jouer pendant la navigation :
-  - **titre entier sur YouTube, toujours** (v0.22.0) pour HEAR, RADIO, l'appui long sur téléphone, les chansons de la fiche et le survol avec SOUND ON. La vidéo reste visible (200 × 200 au-dessus de la barre, ou dans la barre sur téléphone), et la barre la pilote. Les extraits Deezer de 30 s et le bouton FULL / 30 S n'existent plus ;
-  - **RADIO** : un titre par genre d'une branche, mélangés ;
+- **Le son** (v0.18 à v0.26). Une **barre de lecture** hors de la page continue de jouer pendant la navigation :
+  - **titre entier sur YouTube, toujours** (v0.22.0). La vidéo reste visible (200 × 200, ou dans la barre sur téléphone), et la barre la pilote. Les extraits Deezer de 30 s n'existent plus ;
+  - **un seul bouton ▶ LISTEN** (v0.26.0) : le genre, puis ses sous-genres mélangés. HEAR, RADIO, la lecture au survol et l'appui long n'existent plus ;
   - la page légale déclare les cookies et pubs de YouTube.
 - **Carte pivotée sur téléphone** (v0.19.0) : lignée en haut, genre au centre, sous-genres en éventail (8 au plus) ; MAP / LIST.
 - **Page RANDOM** (`/genre/random/`, v0.11.0) : un genre tiré au hasard, avec un filtre par branche.
-- **Propositions de la communauté** (v0.13.0) : section COMMUNITY PICKS sur chaque fiche, sous LISTEN. N'importe qui propose un artiste ou une playlist ; rien n'apparaît avant validation dans le menu Suggestions. Depuis la v0.14.0, les liens validés sont vérifiés chaque semaine et un lien mort est signalé dans Suggestions, sans être retiré de la fiche.
+- **Propositions de la communauté** (v0.13.0, refaites en v0.22.0 et v0.27.0) : + SUGGEST AN ARTIST sur chaque fiche. N'importe qui propose un artiste ; rien n'apparaît avant validation dans le menu Suggestions, puis l'artiste rejoint la section ARTISTS. Depuis la v0.14.0, les liens validés sont vérifiés chaque semaine et un lien mort est signalé dans Suggestions, sans être retiré de la fiche.
 - **Contact** (`/contact/`, v0.12.0) : formulaire, entrée CONTACT au menu, bloc SUGGEST A CORRECTION au pied de chaque fiche. Les messages partent vers l'adresse réglée dans Genres → Settings et sont gardés dans Messages.
-- **Maxime peut tout éditer dans WordPress.** Le texte se modifie dans l'éditeur du genre. Les artistes se gèrent par la boîte « Key artists » et par Genres → Artists. Une liste ou un artiste modifié à la main survit aux réimports.
+- **Comptes** (v0.21.0) et **My atlas** (`/my-atlas/`, refait en v0.29.0) : inscription par e-mail, favoris, genres écoutés, profil public au choix.
+- **Page ABOUT** (`/about/`, v0.28.0) et **dons** par Ko-fi (`/support/`, v0.30.0).
+- **Maxitriangle peut tout éditer dans WordPress.** Le texte se modifie dans l'éditeur du genre. Les artistes se gèrent par la boîte « Key artists » et par Genres → Artists. Une liste ou un artiste modifié à la main survit aux réimports.
 - **Chaîne de données** (voir `data/README.md`) :
   - genres : `wikidata-build.py` → `build-groups.py` → `wikidata-build.py` ;
   - textes : `wikipedia-fetch.py` ;
@@ -52,55 +56,57 @@ Ce fichier est chronologique : les sections les plus récentes sont **en bas**, 
   - chansons : `listen-ids.py` → `listen-tracks.py` → `artists-build.py` ;
   - genres muets : `artists-mb.py` (MusicBrainz) → `artists-build.py` → `genre-examples.py` (vidéos à valider) → `wikidata-build.py`.
   Ce qui interroge Wikimedia tourne sur **GitHub Actions** (« Verify artists », « Artist photos », « Wikipedia leads », « Listen IDs »), parce que Wikidata bloque l'adresse des sessions Claude.
-- **Banc de test** : `tools/test-local.sh`, 85 vérifications au navigateur, une sur les exemples d'écoute après réimport et 2 sur les courriels, à faire passer avant toute version. Sont simulés : les plateformes d'écoute, l'API Deezer (en refusant l'agent « WordPress », comme le vrai) et Matomo par des mu-plugins ; YouTube par un faux `iframe_api` (`FAKE_YT` dans `smoke.mjs`).
+- **Banc de test** : `tools/test-local.sh`, 109 vérifications au navigateur (à la v0.29.0), une sur les exemples d'écoute après réimport et 2 sur les courriels, à faire passer avant toute version. Sont simulés : les plateformes d'écoute, l'API Deezer (en refusant l'agent « WordPress », comme le vrai) et Matomo par des mu-plugins ; YouTube par un faux `iframe_api` (`FAKE_YT` dans `smoke.mjs`).
 - **Visibilité** :
   - Google Search Console est validée pour le domaine `every-genre.com` (Bing Webmaster Tools l'a importée le 25/10/2026), par un enregistrement TXT dans la zone DNS o2switch, **à ne jamais supprimer**. Le plan du site a été envoyé le 22/10/2026 ;
   - depuis la v0.15, chaque page est lisible sans script : titre, résumé, canonique vers la fiche `/about/`, aperçu de partage dessiné par genre, données structurées, favicon (section « Visibilité ») ;
   - les premiers chiffres d'indexation sont attendus dans Search Console → Indexation → Pages.
 - **Page légale** `/legal/` (v0.16) : mentions légales anonymes (hébergeur o2switch), données gardées, cookies, droits, crédits. Le lien est au pied de chaque page.
-- **Matomo** (extension « Matomo Analytics », hébergée sur le site, sans cookie) : IP anonymisées et conservation de 25 mois au plus, vérifiées par Maxime le 23/10/2026. Bouton de refus sur la page légale. L'atlas compte chaque page vue, pas seulement la page d'arrivée.
+- **Matomo** (extension « Matomo Analytics », hébergée sur le site, sans cookie) : IP anonymisées et conservation de 25 mois au plus, vérifiées par Maxitriangle le 23/10/2026. Bouton de refus sur la page légale. L'atlas compte chaque page vue, pas seulement la page d'arrivée.
 
 ## Ce qui attend, par ordre de maturité
-1. **Relecture d'équipe** (décidée par Maxime pour la fin du projet), avec quatre sources à relire :
+1. **Relecture d'équipe** (décidée par Maxitriangle pour la fin du projet), avec quatre sources à relire :
    - les artistes choisis (`data/artists-picks.csv`) ;
    - les 453 écartés (`data/artists-rejected.csv`, avec les candidats Wikidata de chacun) ;
    - quelques « photos » qui sont une pochette ou un logo (Blumfeld, Kraftwerk) ;
    - les 45 photos écartées faute de crédit.
 2. **Écoute (Listen)** : publiée en v0.10.0 (voir la dernière section). À relire en équipe : les 193 artistes trouvés parmi des homonymes (`match = name-ambiguous` dans `data/artist-songs.csv`), et les artistes très actifs dont le titre retenu est un succès récent.
-3. **BPM** : colonnes `bpm_min`/`bpm_max` toujours vides. « Plus tard », selon Maxime.
+3. ~~BPM~~ : abandonné, le tempo a été retiré du site en v0.30.0.
 4. **Genres sans texte** : 790 (pas d'article anglais, ou seulement une section d'article). À écrire à la main ou à laisser vides.
-5. **Crédit Wikipedia sur un texte réécrit** : il reste affiché tant que le champ `ga_text_source` existe. Prévoir une case dans l'écran du genre si Maxime réécrit souvent.
+5. **Crédit Wikipedia sur un texte réécrit** : il reste affiché tant que le champ `ga_text_source` existe. Prévoir une case dans l'écran du genre si Maxitriangle réécrit souvent.
 6. **Défaut cosmétique ancien** : le titre du panneau coupe au milieu d'un mot sur les noms longs.
 7. **Propositions de la communauté, suites possibles** (proposées, pas décidées ; la vérification des liens est faite en v0.14.0) :
    - remplir le nom tout seul à partir du lien collé ;
    - transformer un artiste proposé en artiste clé en un clic.
-8. **Visibilité, suite du plan proposé à Maxime le 22/10/2026** (dans cet ordre) :
+8. **Visibilité, suite du plan proposé à Maxitriangle le 22/10/2026** (dans cet ordre) :
    - ~~page LEGAL~~ : faite (v0.16.0 et v0.16.1), et les extensions CookieAdmin et FormLayer sont retirées ;
    - ~~Bing Webmaster Tools~~ : fait le 25/10/2026, importé depuis Search Console. Bing alimente aussi DuckDuckGo, Yahoo, et la recherche de ChatGPT et de Copilot ;
-   - dans quelques jours, regarder avec Maxime les premiers chiffres de Search Console et de Matomo (genres les plus consultés) ;
+   - dans quelques jours, regarder avec Maxitriangle les premiers chiffres de Search Console et de Matomo (genres les plus consultés) ;
    - faire connaître le site : Reddit (r/InternetIsBeautiful, r/LetsTalkMusic, forums de scènes), Show HN, Product Hunt, newsletters musique ou design. L'angle : Every Noise at Once a fermé fin 2023 ;
-   - plus tard : une page ABOUT qui raconte le projet ; les 790 genres sans texte.
+   - ~~page ABOUT~~ : faite (v0.28.0), texte à relire par Maxitriangle ;
+   - plus tard : les 790 genres sans texte.
 9. **Contact, facultatif** : répondre depuis Gmail sous le nom `contact@every-genre.com` (Gmail → « Envoyer des e-mails en tant que », avec le serveur SMTP d'o2switch).
-10. **Genre City, le mini-jeu : en pause** (décision de Maxime, 27/10/2026). Trois prototypes faits les 25 et 26/10, sources dans `prototypes/genre-city/` (hors extension), détail dans la dernière section. Ce que Maxime a retenu, si on y revient :
+10. **Genre City, le mini-jeu : en pause** (décision de Maxitriangle, 27/10/2026). Trois prototypes faits les 25 et 26/10, sources dans `prototypes/genre-city/` (hors extension), détail dans la dernière section. Ce que Maxitriangle a retenu, si on y revient :
    - **à garder** : la rue d'Electronic City du croquis (pixel art de nuit, néons, pluie), les tours à ascenseur, la taille actuelle des personnages, les kiosques qu'on lit sans entrer ;
    - **refusé** : la grande place en hub, les personnages « adultes » ou en silhouettes, les arches vers des quartiers en plein air, trop de personnages et d'objets ;
    - **pas convaincu** : l'ensemble (« trop ambitieux », « le résultat ne me convient pas ») ; la navigation restait plus proche d'un couloir que d'une ville, malgré les quartiers en étoile ;
    - **idée à garder** : la musique réelle via les extraits Deezer, en fondu selon la proximité ; le son généré n'a pas été jugé ;
    - **avant de reprendre** : repartir du besoin (faire découvrir des genres de façon ludique) plutôt que du jeu, et envisager plus petit, par exemple une seule rue explorable ou un mode promenade dans une branche.
 
-11. **Comptes utilisateurs** : prochaine étape (voir en tête). Apple Music pour écouter en entier avec son abonnement, si Maxime le veut.
-12. **Exemples d'écoute à valider** : 488 genres attendent une décision dans Genres → Listening examples (v0.17.0), au rythme de Maxime. 90 genres n'ont aucune proposition.
-13. **Améliorations d'UX du lecteur** : Maxime en a en tête, « plus tard ». Les lui demander. Pistes de mon côté :
-   - un bouton RADIO sur les tuiles de l'accueil et sur la fiche ;
+11. ~~Comptes utilisateurs~~ : faits (v0.21.0, My atlas en v0.29.0). Reste possible : Apple Music pour écouter en entier avec son abonnement, si Maxitriangle le veut.
+12. **Exemples d'écoute à valider** : 488 genres attendent une décision dans Genres → Listening examples (v0.17.0), au rythme de Maxitriangle. 90 genres n'ont aucune proposition.
+13. **Améliorations d'UX du lecteur** : Maxitriangle en a en tête, « plus tard ». Les lui demander. Pistes de mon côté :
+   - un bouton LISTEN sur les tuiles de l'accueil ;
    - surligner sur la carte le genre en cours ;
    - une étiquette « AD » pendant les pubs YouTube, que l'API ne signale pas de façon fiable.
 14. **Photos des 451 artistes venus de MusicBrainz** : aucune. `artists-photos.py` ne lit que `artists.csv`, et il faudrait l'étendre à `artists-mb.csv` (GitHub Actions, Commons).
 15. **Banc** : la vérification « pas d'éclair » (version sans script) échoue parfois par lenteur. À surveiller.
+16. **E-mails** : ticket ouvert chez o2switch le 03/11/2026 (section « Comptes utilisateurs »), réponse à noter ici.
 
 ## Pour publier une nouvelle version (rappel)
 1. Banc vert.
 2. Monter la version (`genre-atlas.php` aux deux endroits, et `readme.txt`).
-3. Ouvrir une PR depuis la branche de session. Maxime la fusionne, puis lance Actions → Release → Run workflow.
+3. Ouvrir une PR depuis la branche de session. Maxitriangle la fusionne, puis lance Actions → Release → Run workflow.
 4. Il met à jour dans Extensions, puis réimporte `genre-import.csv` et `artist-import.csv` (Genres → Import CSV), dans cet ordre, si les données ont changé.
 
 ## Ce qu'il ne faut pas réapprendre
@@ -112,13 +118,13 @@ Ce fichier est chronologique : les sections les plus récentes sont **en bas**, 
 - **`wp_localize_script` transmet tout en chaîne**, et `"0"` est vrai en JavaScript : comparer avec `Number(x) === 1`.
 - Pour attendre un processus, `pgrep -f "[a]rtists-verify"` : sans les crochets, le motif se trouve lui-même et tue ou bloque le shell.
 - Toute liste d'identifiants Wikidata écrite de mémoire doit être vérifiée contre ses libellés avant usage.
-- Le dépôt est **privé** : les liens de téléchargement direct vers un fichier du dépôt ne fonctionnent pas pour Maxime. Lui envoyer le fichier directement.
+- Le dépôt est **public** (constaté le 24/12/2026 ; il était privé au début), et l'extension y lit ses mises à jour sans se connecter : le repasser en privé les arrêterait. **Ne rien y écrire de personnel** : ni nom, ni adresse e-mail privée ou professionnelle, ni identifiant d'hébergement. La page légale repose sur l'anonymat de l'éditeur.
 - Après une modification des groupes, **deux étapes chez lui** : mettre à jour l'extension *et* réimporter le CSV. La première seule ne change rien, les libellés vivent dans les données.
 - Le dossier de captures du banc de test est **reconstruit à chaque exécution** : une capture ad hoc est perdue au passage suivant.
 - Un serveur PHP lancé dans un appel Bash **ne survit pas** à la fin de cet appel, et un serveur lancé en tâche de fond n'est pas joignable par le navigateur Playwright (contexte réseau séparé). Serveur et navigateur doivent tourner dans le même appel, comme le fait `test-local.sh`.
 - `pkill -f "php -S …"` **tue le shell appelant**, dont la ligne de commande contient le motif.
 - **Un import ne touche qu'aux lignes présentes dans le fichier.** Un genre supprimé d'une version du CSV reste sur le site avec son ancien parent et ses anciennes métadonnées, et aucun réimport ne le rattrape. En cas de comportement inexplicable, comparer les identifiants Wikidata du site avec ceux du CSV courant.
-- **Un compteur sans les noms ne sert à rien.** Le premier avertissement disait « 3 genres have no group » sans les nommer : un aller-retour perdu. Tout diagnostic destiné à Maxime doit nommer les objets en cause et donner un lien vers chacun.
+- **Un compteur sans les noms ne sert à rien.** Le premier avertissement disait « 3 genres have no group » sans les nommer : un aller-retour perdu. Tout diagnostic destiné à Maxitriangle doit nommer les objets en cause et donner un lien vers chacun.
 
 ## Ce qui a été fait
 - Le dépôt a été remis à plat : le dépôt manuel depuis le Finder avait tout placé dans `genre-atlas-depot-complet_1/`, où la fabrication du zip ne trouvait pas `genre-atlas/`.
@@ -127,7 +133,7 @@ Ce fichier est chronologique : les sections les plus récentes sont **en bas**, 
 - v0.2.0 publiée, puis v0.2.1, v0.2.2 et v0.2.3.
 
 ## Deux pièges rencontrés, à ne pas réapprendre
-1. **Installer le bon fichier.** Sur la page d'une release, `genre-atlas.zip` (section « Assets ») est le bon ; « Source code (zip) » ne s'installe pas. Surtout : un ancien `genre-atlas.zip` traînant dans le dossier Téléchargements se réinstalle sans erreur et sans rien changer — WordPress affiche un succès, la version ne bouge pas. Faire le ménage avant, ou donner à Maxime le lien de téléchargement direct.
+1. **Installer le bon fichier.** Sur la page d'une release, `genre-atlas.zip` (section « Assets ») est le bon ; « Source code (zip) » ne s'installe pas. Surtout : un ancien `genre-atlas.zip` traînant dans le dossier Téléchargements se réinstalle sans erreur et sans rien changer — WordPress affiche un succès, la version ne bouge pas. Faire le ménage avant, ou donner à Maxitriangle le lien de téléchargement direct.
 2. **Bug corrigé en 0.2.2.** Le bouton « Vérifier à nouveau » restait sans effet : le cache de 6 h était vidé *après* que WordPress avait déjà lu la réponse. Core accroche `wp_update_plugins()` sur `load-update-core.php` en priorité 10 depuis `wp-includes/update.php`, chargé bien avant les extensions. La suppression du cache est passée en priorité 1.
 
 ## Banc de test local
@@ -150,7 +156,7 @@ Les deux blocages qui tenaient les autres familles sont levés : la chaîne Wiki
 ## Chaîne Wikidata rejouable (21/09/2026)
 Les cinq extraits SPARQL que lit `wikidata-build-electronic.py` sont maintenant dans `data/` (`a_labels`, `b_parents`, `c_inception`, `d_country`, `e_mb`, 1,4 Mo), avec `data/wikidata-fetch.sh` qui les régénère. Rejouée de bout en bout, la chaîne ressort un `genre-electronic-import.csv` **identique octet pour octet** au fichier versionné : 406 lignes, 368 parents uniques, 35 arbitrages automatiques, 2 corrigés.
 
-L'accès réseau : `query.wikidata.org` n'est pas dans la politique par défaut des sessions Claude. Maxime l'ouvre dans les réglages de l'environnement → Network access « Custom » → `query.wikidata.org` dans « Allowed domains », **en cochant « Also include default list of common package managers »** sans quoi npm tombe et le banc de test ne s'installe plus.
+L'accès réseau : `query.wikidata.org` n'est pas dans la politique par défaut des sessions Claude. Maxitriangle l'ouvre dans les réglages de l'environnement → Network access « Custom » → `query.wikidata.org` dans « Allowed domains », **en cochant « Also include default list of common package managers »** sans quoi npm tombe et le banc de test ne s'installe plus.
 
 Trois pièges de l'endpoint Wikidata, tous traités par le script :
 1. **Une requête qui dépasse le délai renvoie quand même 200.** Le serveur streame les lignes déjà calculées, puis colle une trace Java Blazegraph à la fin du même corps. Le fichier a l'air valide et la construction casse plus loin sur une ligne à un seul champ. Le script n'accepte donc une réponse qu'après l'avoir relue en CSV avec le bon nombre de colonnes.
@@ -175,7 +181,7 @@ Concrètement : un champ `ga_featured` porte le rang de la tuile, et la forme co
 **Ce qui reste dehors : 481 genres reconnus (23 %)**, faute d'un parent que Wikidata leur donne — 248 isolés, 233 sous 54 racines. Parmi eux funk, ska, gospel, reggaeton, ambient, K-pop, J-pop, Afrobeat, klezmer, raï. `wikidata-build.py` les liste à chaque exécution. C'est la prochaine décision : les déclarer familles, ou leur écrire une table de rattachement sur le modèle de la table des inversions connues.
 
 ## Lisibilité de l'anneau et tuiles autonomes (v0.5.0, 22/09/2026)
-Deux réglages d'affichage demandés par Maxime, sans changement de données.
+Deux réglages d'affichage demandés par Maxitriangle, sans changement de données.
 
 **L'anneau passe de 12 à 8 places** (6 à 7 aux niveaux inférieurs, où l'axe horizontal reste pris par la lignée). À 12, deux noms longs côte à côte se chevauchaient. Le cadran tourne donc plus souvent : c'est le prix assumé.
 
@@ -190,7 +196,7 @@ Trois points d'accroche qui se testaient sur « avoir un parent réel » et deva
 Une vérification du banc a dû être assouplie : regrouper et faire tourner le cadran ne s'excluent plus. Classical Music se coupe en 9 groupes alors que l'anneau en tient 7, donc la branche est regroupée *et* au cadran. Ce que le banc tient désormais, c'est que l'anneau ne dépasse jamais 8.
 
 ## Suite immédiate
-Étape 3 demandée par Maxime : remplacer le tri par époque par un regroupement par genre, avec un maximum de 8 sous-genres à chaque niveau. Mesuré sur les données : **36 nœuds sur 327 dépassent 8 enfants**, et les ramener à 8 demande **149 groupes intermédiaires à nommer**. Le travail est éditorial plus que technique. Le repli quand un groupe n'est pas encore nommé reste à trancher (les décennies sont écartées). `data/wikidata-build.py:199` porte encore les anciens seuils dans sa colonne `display_rule`, non lue par l'extension : à reprendre à ce moment-là, avec une reconstruction du CSV.
+Étape 3 demandée par Maxitriangle : remplacer le tri par époque par un regroupement par genre, avec un maximum de 8 sous-genres à chaque niveau. Mesuré sur les données : **36 nœuds sur 327 dépassent 8 enfants**, et les ramener à 8 demande **149 groupes intermédiaires à nommer**. Le travail est éditorial plus que technique. Le repli quand un groupe n'est pas encore nommé reste à trancher (les décennies sont écartées). `data/wikidata-build.py:199` porte encore les anciens seuils dans sa colonne `display_rule`, non lue par l'extension : à reprendre à ce moment-là, avec une reconstruction du CSV.
 
 ## Les décennies remplacées par des groupes éditoriaux (v0.6.0, 22/09/2026)
 Les branches larges ne se coupent plus par décennie mais par scène, style ou région. 593 genres répartis sur les **huit** nœuds concernés.
@@ -219,7 +225,7 @@ Deux corrections au passage : `Philippine rondalla` était rangé dans Hispanic 
 Le regroupement imbriqué reste possible si le besoin revient. Il demanderait de faire récurser `regroup()` dans `atlas.js` — par exemple sur un séparateur dans `ga_group` (« CUBA > SON ») — et du travail éditorial pour inventer le niveau que les données ne donnent pas.
 
 ## Le cadran supprimé (v0.7.0, 22/09/2026)
-Maxime signalait encore « la navigation par décennie avec des flèches » sur Rock et sur Electronic Music. Deux causes différentes :
+Maxitriangle signalait encore « la navigation par décennie avec des flèches » sur Rock et sur Electronic Music. Deux causes différentes :
 - **Rock** : ses 9 groupes dépassaient les 8 places de l'anneau, donc le cadran revenait par-dessus le regroupement.
 - **Electronic Music** : 23 enfants, sous l'ancien seuil de 40, donc aucun groupe — la carte paginait les genres triés par époque, et la légende du cadran affichait les années. D'où la lecture « par décennie ».
 
@@ -233,10 +239,10 @@ Maxime signalait encore « la navigation par décennie avec des flèches » sur 
 
 **`tools/check-widths.py` est la vraie preuve.** Il rejoue l'algorithme de `cut()` sur l'arbre entier et liste tout nœud que la carte devrait encore mettre au cadran. Le banc de test l'exécute avant d'ouvrir le navigateur, qui ne parcourt qu'une poignée d'écrans. Il sort aujourd'hui « aucun nœud au-dessus de la capacité de l'anneau ».
 
-**Réserve assumée.** Regrouper un nœud de 9 enfants en 2 groupes de 4 ou 5 ajoute un clic et un libellé inventé pour peu de gain. C'était le prix à payer pour supprimer les flèches partout, ce que Maxime a demandé deux fois. Le seuil `GROUP_LIMIT` dans `atlas.js` se remonte en une ligne si l'usage donne tort.
+**Réserve assumée.** Regrouper un nœud de 9 enfants en 2 groupes de 4 ou 5 ajoute un clic et un libellé inventé pour peu de gain. C'était le prix à payer pour supprimer les flèches partout, ce que Maxitriangle a demandé deux fois. Le seuil `GROUP_LIMIT` dans `atlas.js` se remonte en une ligne si l'usage donne tort.
 
 ## Plus aucune date, nulle part (v0.7.1, 22/09/2026)
-Maxime tombe sur « THE ISLANDS » découpé en « 1850S » et « UNDATED ». Le repli par décennie était toujours là, et il se déclenchait partout où un groupe dépassait 8 membres sans troisième segment de chemin.
+Maxitriangle tombe sur « THE ISLANDS » découpé en « 1850S » et « UNDATED ». Le repli par décennie était toujours là, et il se déclenchait partout où un groupe dépassait 8 membres sans troisième segment de chemin.
 
 **Trois corrections, dans cet ordre d'importance.**
 
@@ -247,20 +253,20 @@ Maxime tombe sur « THE ISLANDS » découpé en « 1850S » et « UNDATED ». Le
 **Un trou dans la vérification, corrigé.** `tools/check-widths.py` annonçait « aucun cadran » alors que trois groupes (SOUTH ASIA, SOUTHEAST ASIA, KEYBOARD FORMS) montraient bien 10 nœuds. Il ne contrôlait que la largeur, ignorait la valeur de retour de ses appels récursifs, et ne disait rien quand le repli ne produisait qu'un seul groupe. Il signale désormais les deux choses : un nœud trop large, et un nœud que le chemin éditorial ne sait pas couper. Il sort en erreur, donc le banc de test s'arrête.
 
 ## L'extension à jour avec un CSV périmé (v0.7.2, 22/09/2026)
-Maxime voit des groupes nommés « S–W » sous Electronic Music. Diagnostic : **extension en 0.7.1, fichier de données en 0.6.0**. Les libellés de groupe vivent dans les données ; sans eux le front retombe sur le repli alphabétique ajouté la veille. Rejoué sur le CSV de la 0.6.0, l'algorithme produit 46 nœuds coupés alphabétiquement, dont Electronic Music en `A–E | E–M | M–W`.
+Maxitriangle voit des groupes nommés « S–W » sous Electronic Music. Diagnostic : **extension en 0.7.1, fichier de données en 0.6.0**. Les libellés de groupe vivent dans les données ; sans eux le front retombe sur le repli alphabétique ajouté la veille. Rejoué sur le CSV de la 0.6.0, l'algorithme produit 46 nœuds coupés alphabétiquement, dont Electronic Music en `A–E | E–M | M–W`.
 
 Le vrai défaut n'est pas là : **rien ne signalait cet état**. L'atlas se dégradait silencieusement.
 
 **Ce que la 0.7.2 ajoute.** Un avertissement sur les écrans Genres dès qu'un genre situé sous une branche de plus de 8 sous-genres n'a pas de groupe, avec la marche à suivre. Vérifié dans les deux sens sur le site de test : 0 avec les données complètes, 23 après avoir vidé les groupes d'Electronic Music.
 
-**Trois seuils restés à 40 côté admin, corrigés au passage.** L'écran Genres → Groups ne listait que les branches de plus de 40 sous-genres : Maxime ne pouvait donc éditer que 8 des 36 branches concernées. La colonne de la liste affichait encore « (dial) » de 9 à 40. Et le compteur de groupes suivait l'ancien repli par décennie plutôt que le premier segment du chemin.
+**Trois seuils restés à 40 côté admin, corrigés au passage.** L'écran Genres → Groups ne listait que les branches de plus de 40 sous-genres : Maxitriangle ne pouvait donc éditer que 8 des 36 branches concernées. La colonne de la liste affichait encore « (dial) » de 9 à 40. Et le compteur de groupes suivait l'ancien repli par décennie plutôt que le premier segment du chemin.
 
 **Un piège de comptage à ne pas réapprendre.** Une tuile quitte l'anneau de son parent, donc elle n'a pas besoin de groupe : Metal et Punk n'en ont pas. Le premier jet de l'avertissement les comptait et criait au loup sur des données parfaites. Les trois requêtes partagent désormais `genre_atlas_on_ring_sql()`, qui exclut les tuiles. La règle : **tout comptage d'enfants côté admin doit exclure les tuiles**, comme le fait la carte.
 
 L'écran Groups triait encore par époque et listait les tuiles ; il est passé à l'ordre alphabétique, sur les seuls enfants de l'anneau.
 
 ## Trois résidus d'un ancien import cassaient toute une branche (v0.7.3, 22/09/2026)
-Maxime réimporte le CSV et voit encore des libellés alphabétiques, avec l'avertissement « 3 genres have no group ».
+Maxitriangle réimporte le CSV et voit encore des libellés alphabétiques, avec l'avertissement « 3 genres have no group ».
 
 **Les trois genres.** `space ambient`, `tribal ambient` et `maloya électronique`, enfants directs d'Electronic Music. Ils viennent du fichier `genre-electronic-import.csv` de la v0.3.0 et **ne sont plus dans le fichier actuel** : six genres de cet ancien fichier ont disparu quand la chaîne est passée en construction globale (v0.4.0), parce que leur parent choisi est sorti de l'atlas — `ambient music` fait partie des 481 laissés dehors. Un import ne peut donc pas les atteindre : l'importeur ne touche qu'aux lignes présentes dans le fichier.
 
@@ -273,7 +279,7 @@ Les trois autres (`mega funk`, `J-euro`, `dungeon chip`) sont sous des parents �
 **À retenir.** Un site qui a connu plusieurs versions du fichier d'import peut contenir des genres qu'aucun import ne met plus à jour. Ils restent avec leur ancien parent et leurs anciennes métadonnées. Si un comportement inexplicable apparaît, comparer les identifiants Wikidata du site avec ceux du CSV courant.
 
 ## Rock et Latin regroupés autrement (23/09/2026, données seules)
-Premières contestations de Maxime, toutes deux dans `build-groups.py`. Aucune nouvelle version de l'extension : il suffit de réimporter `genre-import.csv`.
+Premières contestations de Maxitriangle, toutes deux dans `build-groups.py`. Aucune nouvelle version de l'extension : il suffit de réimporter `genre-import.csv`.
 
 **Rock.** « POP, NEW WAVE & ALTERNATIVE » est coupé en « POP ROCK » (pop rock, comedy rock, Christian rock) et « NEW WAVE & ALTERNATIVE » (new wave, alternative rock). Pour rester à 8 groupes, « PSYCHEDELIC & EXPERIMENTAL » (ex-« PSYCHEDELIC & ART ROCK ») et « PROGRESSIVE & THEATRICAL » passent sous un même premier niveau, « ART & PROGRESSIVE ROCK ».
 
@@ -281,12 +287,12 @@ Premières contestations de Maxime, toutes deux dans `build-groups.py`. Aucune n
 
 **Piège : deux genres s'appellent « bolero » sous Latin** (cubain Q15830404, espagnol Q489913). Les listes d'`OVERRIDES` acceptent désormais un identifiant Wikidata à la place d'un nom, pour viser l'un sans l'autre.
 
-**Tranché ensuite.** « ROCK AND ROLL ERA » portait un libellé d'époque : renommé « ROCK AND ROLL & GARAGE » avec l'accord de Maxime.
+**Tranché ensuite.** « ROCK AND ROLL ERA » portait un libellé d'époque : renommé « ROCK AND ROLL & GARAGE » avec l'accord de Maxitriangle.
 
 Le banc de test passe ses 16 vérifications, `check-widths.py` ne signale rien.
 
 ## Les 481 genres dehors rattachés à la main (23/09/2026, données seules)
-Décision de Maxime : pas de nouvelle famille, un parent existant pour chacun. L'atlas passe de **1 630 à 2 098 genres**, et 1 327 portent un groupe (40 branches larges).
+Décision de Maxitriangle : pas de nouvelle famille, un parent existant pour chacun. L'atlas passe de **1 630 à 2 098 genres**, et 1 327 portent un groupe (40 branches larges).
 
 **Le tableau.** `data/genre-attach.csv`, une ligne par genre, 330 lignes : 292 `attach`, 25 `regroup` (des genres déjà présents qui changent de groupe pour faire de la place), 13 `leave out`. La colonne `reason` est en français, pour la relecture. Rattacher une racine fait entrer sa descendance, donc 302 racines suffisent pour 468 genres. `wikidata-build.py` lit le parent, `build-groups.py` lit le groupe, et le groupe du tableau l'emporte sur tout le reste. Chaîne : `wikidata-build.py`, `build-groups.py`, puis `wikidata-build.py` à nouveau.
 
@@ -297,16 +303,16 @@ Décision de Maxime : pas de nouvelle famille, un parent existant pour chacun. L
 - Latin : les Caraïbes non hispaniques (zouk, soca, calypso, Suriname…) sous « THE WIDER CARIBBEAN » (ex-« THE ISLANDS »), reggaeton avec Porto Rico, funk brésilien sous Brazil.
 - Reggae (ska, rocksteady, mento, dub), R&B (funk, gospel), électronique (ambient, vaporwave), jazz (ragtime, easy listening, acid jazz).
 
-**Choix discutables, signalés à Maxime.** Les Caraïbes anglophones et francophones rangées sous Latin ; le théâtre musical et les fanfares sous Art music ; les regroupements du funk brésilien (connaissance limitée) ; `puxa` sans pays chez Wikidata.
+**Choix discutables, signalés à Maxitriangle.** Les Caraïbes anglophones et francophones rangées sous Latin ; le théâtre musical et les fanfares sous Art music ; les regroupements du funk brésilien (connaissance limitée) ; `puxa` sans pays chez Wikidata.
 
 **Un piège de script.** `wikidata-build.py` écrit dans `sys.argv[1]` s'il existe. Exécuté par `runpy` depuis un autre script, il écrase le premier argument de ce script. Remettre `sys.argv = ['x']` avant.
 
 Le banc de test passe ses 16 vérifications, `check-widths.py` ne signale rien.
 
 ## Fiches genre : maquette validée et artistes choisis (23/09/2026)
-Maquette validée par Maxime : https://claude.ai/artifact/3dzMxxCMFJxLS3zxYeVxAX (décisions dans `docs/cadrage-mvp.md`, section « Fiche genre »). Rien n'est encore codé dans l'extension.
+Maquette validée par Maxitriangle : https://claude.ai/artifact/3dzMxxCMFJxLS3zxYeVxAX (décisions dans `docs/cadrage-mvp.md`, section « Fiche genre »). Rien n'est encore codé dans l'extension.
 
-**Artistes.** Maxime a demandé tous les genres d'un coup ; la relecture se fera en équipe à la fin du projet. `data/artists-picks.csv` : 1 462 genres sur 2 098 ont 1 à 8 artistes (456 en ont 8), 6 000 noms distincts, 636 genres vides. Choisis par dix sous-agents Claude en parallèle, de mémoire, avec consigne de laisser vide plutôt que deviner. La sélection de l'alternative rock est celle de la maquette.
+**Artistes.** Maxitriangle a demandé tous les genres d'un coup ; la relecture se fera en équipe à la fin du projet. `data/artists-picks.csv` : 1 462 genres sur 2 098 ont 1 à 8 artistes (456 en ont 8), 6 000 noms distincts, 636 genres vides. Choisis par dix sous-agents Claude en parallèle, de mémoire, avec consigne de laisser vide plutôt que deviner. La sélection de l'alternative rock est celle de la maquette.
 
 **Pourquoi de mémoire et pas depuis Wikidata.** Le jour même, Wikidata limitait à une requête par minute (« rule created during active wdqs outage ») : `artists-fetch.py` aurait pris ~35 h. Wikimedia refuse aussi par intermittence l'API et Commons avec des 429 (« robot policy »). Ne jamais compter sur un accès Wikimedia soutenu depuis ces sessions : cache, reprise, lenteur.
 
@@ -319,7 +325,7 @@ Maquette validée par Maxime : https://claude.ai/artifact/3dzMxxCMFJxLS3zxYeVxAX
 **Piège rencontré.** `pkill -f artists-verify.py` a encore tué le shell appelant, comme noté plus haut pour `php -S` — et `pgrep -f` dans une boucle `kill` aussi, pour la même raison. Mettre une classe de caractères dans le motif pour qu'il ne se reconnaisse pas lui-même : `pgrep -f "[a]rtists-verify"`.
 
 ## La fiche genre dans l'extension (v0.8.0, 23/09/2026)
-Publiée sans artistes ni descriptions, à la demande de Maxime, pour voir la mise en page sur le vrai site. Ce qu'elle montre déjà : glyphe, nom, famille et niveau, origine, époque, tempo, nombre de sous-genres et de descendants, lignée (avec le groupe éditorial en pointillé), sous-genres réels A→Z, liens Wikidata et MusicBrainz. Une section sans données n'est pas affichée : Overview et Key Artists apparaîtront seules quand les données arriveront.
+Publiée sans artistes ni descriptions, à la demande de Maxitriangle, pour voir la mise en page sur le vrai site. Ce qu'elle montre déjà : glyphe, nom, famille et niveau, origine, époque, tempo, nombre de sous-genres et de descendants, lignée (avec le groupe éditorial en pointillé), sous-genres réels A→Z, liens Wikidata et MusicBrainz. Une section sans données n'est pas affichée : Overview et Key Artists apparaîtront seules quand les données arriveront.
 
 **Adresse.** `/genre/…/alternative-rock/about/`, par une règle de réécriture placée avant celle du type de contenu (sinon « about » est lu comme un sous-genre). Les règles sont reconstruites une fois par version (`genre_atlas_rules`), parce qu'une mise à jour depuis Extensions n'est pas une activation.
 
@@ -384,10 +390,10 @@ Les textes gardent des paragraphes entiers, 1 200 caractères au plus (médiane 
 
 **Poids de l'arbre.** Chaque page charge l'arbre entier, et avec les textes il passait de ~215 à 635 Ko. L'extrait du panneau (`d`) est ramené de 320 à 160 caractères : 444 Ko, 137 Ko compressé.
 
-**À savoir.** Si Maxime réécrit entièrement un texte venu de Wikipedia, la mention de crédit reste. Elle est juste tant que le texte en est adapté ; pour la retirer, il faut supprimer le champ `ga_text_source` du genre. Une case dans l'écran du genre sera à prévoir si le cas se présente souvent.
+**À savoir.** Si Maxitriangle réécrit entièrement un texte venu de Wikipedia, la mention de crédit reste. Elle est juste tant que le texte en est adapté ; pour la retirer, il faut supprimer le champ `ga_text_source` du genre. Une case dans l'écran du genre sera à prévoir si le cas se présente souvent.
 
 ## Artistes clés dans l'extension (v0.9.0, 24/09/2026)
-Version unique pour les introductions Wikipedia et les artistes, décision de Maxime : un seul import à refaire.
+Version unique pour les introductions Wikipedia et les artistes, décision de Maxitriangle : un seul import à refaire.
 
 **Données.**
 - `data/artists-build.py` écrit `artist-import.csv` : 5 529 artistes, 4 036 avec photo, 7 180 liens genre → artiste, 1 437 genres servis.
@@ -396,7 +402,7 @@ Version unique pour les introductions Wikipedia et les artistes, décision de Ma
 **Modèle WordPress.**
 - Type `ga_artist` (préfixé pour ne pas heurter un thème qui aurait son `artist`), non public, rangé sous Genres → Artists. Champs : Wikidata, kind, start, country, et les quatre champs de crédit photo.
 - Enregistrer un artiste à la main le passe en `reviewed` : un réimport ne l'écrase plus.
-- Chaque genre porte `ga_artists` (IDs des artistes, dans l'ordre de l'import). Une boîte « Key artists » sur l'écran du genre permet de retirer (case à cocher) et d'ajouter (nom complété parmi les artistes connus ; un nom inconnu crée l'artiste). Modifier la liste pose `ga_artists_edited`, et le réimport garde alors la liste de Maxime.
+- Chaque genre porte `ga_artists` (IDs des artistes, dans l'ordre de l'import). Une boîte « Key artists » sur l'écran du genre permet de retirer (case à cocher) et d'ajouter (nom complété parmi les artistes connus ; un nom inconnu crée l'artiste). Modifier la liste pose `ga_artists_edited`, et le réimport garde alors la liste de Maxitriangle.
 - L'écran Import CSV reconnaît le fichier d'artistes à sa colonne `genres`. Ordre : genres, puis artistes.
 
 **Fiche.**
@@ -408,7 +414,7 @@ Version unique pour les introductions Wikipedia et les artistes, décision de Ma
 **Banc** : 26 vérifications, dont l'import des artistes (qui fait échouer le banc s'il rate), l'ordre A → Z, et une vérification que chaque photo a son crédit et que son masque répond en 200. Vérifié aussi à la main : retrait, ajout, puis réimport qui garde la liste modifiée.
 
 ## Section Listen (v0.10.0, publiée le 30/09/2026)
-Choix de Maxime : une section sous KEY ARTISTS, une chanson par artiste clé (8 au plus), lecture de toute la liste sur YouTube, et un lien Spotify, Deezer et YouTube sur chaque titre. La chanson est choisie automatiquement : le titre le plus écouté de l'artiste sur Deezer. Elle reste modifiable à la main.
+Choix de Maxitriangle : une section sous KEY ARTISTS, une chanson par artiste clé (8 au plus), lecture de toute la liste sur YouTube, et un lien Spotify, Deezer et YouTube sur chaque titre. La chanson est choisie automatiquement : le titre le plus écouté de l'artiste sur Deezer. Elle reste modifiable à la main.
 
 **Pourquoi pas de vraies playlists Spotify ou Deezer.** Il en faudrait une par genre (~1 400 par service), créées sur un compte par leur API et tenues à jour. De plus, Spotify a restreint son API pour les petits projets. YouTube, lui, sait enchaîner une liste de vidéos dans un lecteur intégré sans aucun compte : c'est le seul « tout lire » possible sans compte.
 
@@ -435,19 +441,19 @@ Choix de Maxime : une section sous KEY ARTISTS, une chanson par artiste clé (8 
 
 **Banc** : 29 vérifications, dont un titre par artiste dans l'ordre des artistes avec son lien Spotify, aucun lecteur avant le clic puis une liste enchaînée après (YouTube est simulé dans le banc), et la largeur mobile de la section. Capture `05d-ecoute.png`.
 
-**Chez Maxime** : extension mise à jour et `artist-import.csv` réimporté (confirmé le 05/10/2026) ; le fichier des genres n'avait pas changé.
+**Chez Maxitriangle** : extension mise à jour et `artist-import.csv` réimporté (confirmé le 05/10/2026) ; le fichier des genres n'avait pas changé.
 
 ## Lecture YouTube décalée d'un titre (v0.10.1, 06/10/2026)
-Vu par Maxime sur Rock Music : PLAY ALL lançait le deuxième titre (Chuck Berry au lieu des Beatles), et ▶ sur une ligne lançait la suivante. L'ordre envoyé par l'atlas était juste : c'est le lecteur YouTube intégré qui, quand l'adresse porte un paramètre `playlist`, joue cette liste depuis son début et **ignore la vidéo placée dans l'adresse** (`/embed/<vidéo>`), contrairement à ce que dit sa documentation. L'atlas mettait le premier titre dans l'adresse et seulement la suite dans `playlist`.
+Vu par Maxitriangle sur Rock Music : PLAY ALL lançait le deuxième titre (Chuck Berry au lieu des Beatles), et ▶ sur une ligne lançait la suivante. L'ordre envoyé par l'atlas était juste : c'est le lecteur YouTube intégré qui, quand l'adresse porte un paramètre `playlist`, joue cette liste depuis son début et **ignore la vidéo placée dans l'adresse** (`/embed/<vidéo>`), contrairement à ce que dit sa documentation. L'atlas mettait le premier titre dans l'adresse et seulement la suite dans `playlist`.
 
 **Correction.** `playlist` porte désormais tous les titres, le premier compris (et la vidéo de l'adresse reste la même que le premier).
 
 **Banc** : 30 vérifications. La vérification du lecteur compare maintenant la liste envoyée aux titres affichés, dans l'ordre, et une nouvelle vérification clique ▶ sur le deuxième titre et s'assure que la liste commence par lui. YouTube restant simulé dans le banc, et injoignable depuis le navigateur des sessions, le comportement réel du lecteur n'y est pas testé : à vérifier sur le site après chaque changement de ce côté.
 
-**Chez Maxime** : publiée et vérifiée sur Rock Music le 06/10/2026.
+**Chez Maxitriangle** : publiée et vérifiée sur Rock Music le 06/10/2026.
 
 ## Page RANDOM (v0.11.0, publiée le 06/10/2026)
-Idée de Maxime, cadrée avec lui : une entrée RANDOM dans le menu, une page dédiée, un bouton qui ouvre la fiche d'un genre tiré au hasard, avec un filtre.
+Idée de Maxitriangle, cadrée avec lui : une entrée RANDOM dans le menu, une page dédiée, un bouton qui ouvre la fiche d'un genre tiré au hasard, avec un filtre.
 
 **Page** `/genre/random/` (règle de réécriture sur l'archive, `ga_random`, transmis au script comme `CFG.random`).
 - WITHIN : ALL GENRES, les 15 tuiles en boutons, ou n'importe quel genre qui a des sous-genres, tapé au clavier.
@@ -476,12 +482,12 @@ Idée de Maxime, cadrée avec lui : une entrée RANDOM dans le menu, une page d�
 
 Captures `08-hasard.png`, `08b-hasard-fiche.png`, `08c-hasard-mobile.png`.
 
-**Chez Maxime, après la mise à jour** : aucun réimport. L'arbre se reconstruit seul, grâce à sa nouvelle clé de cache.
+**Chez Maxitriangle, après la mise à jour** : aucun réimport. L'arbre se reconstruit seul, grâce à sa nouvelle clé de cache.
 
 **Pour plus tard** (proposé, pas fait) : un bouton « RANDOM IN … » directement sur la fiche ou dans le panneau de la carte.
 
 ## Formulaire de contact (v0.12.0, publiée le 12/10/2026)
-Demande de Maxime : un formulaire pour les retours des visiteurs, une entrée CONTACT au menu, des messages qui arrivent dans son Gmail sous une adresse du domaine (contact@every-genre.com). Choix faits avec lui : champs complets, lien SUGGEST A CORRECTION sur chaque fiche, copie des messages dans WordPress. Le site tourne sur every-genre.com, chez o2switch.
+Demande de Maxitriangle : un formulaire pour les retours des visiteurs, une entrée CONTACT au menu, des messages qui arrivent dans son Gmail sous une adresse du domaine (contact@every-genre.com). Choix faits avec lui : champs complets, lien SUGGEST A CORRECTION sur chaque fiche, copie des messages dans WordPress. Le site tourne sur every-genre.com, chez o2switch.
 
 **Page** `/contact/` (règle de réécriture à la racine vers l'archive, `ga_contact`, transmise au script comme `CFG.contact`). Même grille que RANDOM :
 - à gauche le formulaire : 01 TOPIC (FEEDBACK, CORRECTION, MISSING GENRE, OTHER), 02 GENRE (facultatif, choisi au clavier ou déjà rempli), 03 MESSAGE, 04 YOU (nom facultatif, e-mail) ;
@@ -510,7 +516,7 @@ Le brouillon vit dans `C` : rien de ce qui est tapé ne se perd au rendu ni en c
 - la largeur mobile tient.
 Les courriels sont interceptés par un mu-plugin (`pre_wp_mail` → `wp-content/mail.log`) et relus par `test-local.sh` : destinataire, Reply-To, genre dans le sujet. Captures `09-contact.png` à `09d-messages.png`. La version sans JavaScript a été vérifiée à la main (curl).
 
-**Chez Maxime : fait le 12/10/2026.**
+**Chez Maxitriangle : fait le 12/10/2026.**
 - Extension mise à jour, sans réimport.
 - Boîte `contact@every-genre.com` créée chez o2switch : c'est une vraie boîte, pas un simple renvoi, pour pouvoir un jour écrire depuis Gmail sous ce nom.
 - Redirecteur cPanel de `contact@` vers son Gmail.
@@ -518,27 +524,26 @@ Les courriels sont interceptés par un mu-plugin (`pre_wp_mail` → `wp-content/
 - Message d'essai depuis `/contact/` reçu dans Gmail.
 
 **Le domaine, vu de l'extérieur (DNS, 12/10/2026)** : tout pointe sur o2switch.
-- MX `mail.every-genre.com` → 109.234.167.99, la même machine que le site ;
-- SPF : `v=spf1 ip4:109.234.167.99 +a +mx +include:spf.jabatus.fr ~all` ;
+- MX sur la même machine que le site ;
+- SPF présent (serveur du site et relais d'o2switch) ;
 - DKIM `default._domainkey` présent ;
 - DMARC `p=none`.
 
-**Reste facultatif** : dans Gmail → Paramètres → Comptes → « Envoyer des e-mails en tant que », ajouter `contact@every-genre.com` avec le serveur SMTP d'o2switch, pour répondre sous ce nom plutôt que sous son adresse Gmail. Maxime tape lui-même le mot de passe dans Gmail, jamais dans la conversation.
+**Reste facultatif** : dans Gmail → Paramètres → Comptes → « Envoyer des e-mails en tant que », ajouter `contact@every-genre.com` avec le serveur SMTP d'o2switch, pour répondre sous ce nom plutôt que sous son adresse Gmail. Maxitriangle tape lui-même le mot de passe dans Gmail, jamais dans la conversation.
 
 **Piège rencontré pendant les essais.**
-- Avant le réglage dans Settings, le formulaire écrivait à l'adresse administrateur de WordPress (`admin@every-genre.com`), et rien n'arrivait dans Gmail. C'est le comportement prévu quand le champ est vide ; les messages restaient visibles dans Messages.
+- Avant le réglage dans Settings, le formulaire écrivait à l'adresse administrateur de WordPress, et rien n'arrivait dans Gmail. C'est le comportement prévu quand le champ est vide ; les messages restaient visibles dans Messages.
 - Un premier essai à la main vers `contact@` a semblé perdu, puis un second est bien arrivé. Pour trancher un « je n'ai rien reçu », vérifier dans cet ordre :
   - les envoyés de l'expéditeur (adresse exacte, retour d'erreur ou non) ;
   - le suivi de la livraison dans cPanel ;
   - le dossier Spam du webmail et de Gmail.
-  Le connecteur Gmail de la session donne accès à la boîte pro de Maxime (`maxime@agencecinq.com`) : il permet de vérifier ses envois et d'envoyer un test.
 
 **Points d'attention** :
 - une page WordPress nommée « contact » serait masquée par la règle `^contact/?$` ;
-- le compteur de 5 messages par heure peut gêner un visiteur derrière une connexion partagée (bureau, école). À relever si Maxime s'en plaint.
+- le compteur de 5 messages par heure peut gêner un visiteur derrière une connexion partagée (bureau, école). À relever si Maxitriangle s'en plaint.
 
 ## Propositions de la communauté (v0.13.0, publiée le 12/10/2026)
-Idée de Maxime : que les visiteurs proposent des artistes ou des playlists sur chaque fiche, validés à la main, pour donner de la profondeur aux sous-genres. Choix faits avec lui :
+Idée de Maxitriangle : que les visiteurs proposent des artistes ou des playlists sur chaque fiche, validés à la main, pour donner de la profondeur aux sous-genres. Choix faits avec lui :
 - la section se place **après LISTEN**, qui joue les artistes clés et reste donc collée à KEY ARTISTS ;
 - le contributeur donne un **pseudo facultatif** et pas d'e-mail ;
 - l'alerte est une **pastille** dans le menu de WordPress, sans e-mail ;
@@ -563,7 +568,7 @@ Idée de Maxime : que les visiteurs proposent des artistes ou des playlists sur 
 - colonnes Kind, Link, Genre (lien vers la fiche), Note, Picked by, Status ;
 - les propositions en attente sont listées en premier ;
 - sur chaque ligne, **Approve**, ou **Take offline** pour une proposition en ligne, et **Reject** (corbeille). Approve existe aussi en action groupée ;
-- avant de valider, Maxime peut corriger le nom (titre), le type, le lien, le mot ou le pseudo.
+- avant de valider, Maxitriangle peut corriger le nom (titre), le type, le lien, le mot ou le pseudo.
 
 **Banc** : 50 vérifications, dont 7 sur les propositions :
 - la section suit LISTEN ;
@@ -576,7 +581,7 @@ Idée de Maxime : que les visiteurs proposent des artistes ou des playlists sur 
 - la largeur mobile tient.
 Captures `10-propositions-formulaire.png`, `10b-suggestions.png` et `10c-propositions-fiche.png`.
 
-**Chez Maxime** : la version a été publiée et installée, sans réimport ni réglage. Le parcours entier a été vérifié sur son site le 12/10/2026 : proposition depuis une fiche, pastille dans Suggestions, Approve, affichage sur la fiche.
+**Chez Maxitriangle** : la version a été publiée et installée, sans réimport ni réglage. Le parcours entier a été vérifié sur son site le 12/10/2026 : proposition depuis une fiche, pastille dans Suggestions, Approve, affichage sur la fiche.
 
 **Pour plus tard** (proposé, pas fait) :
 - remplir le nom tout seul à partir du lien collé ;
@@ -584,7 +589,7 @@ Captures `10-propositions-formulaire.png`, `10b-suggestions.png` et `10c-proposi
 - vérifier de temps en temps que les liens validés répondent encore.
 
 ## Liens validés vérifiés (v0.14.0, publiée le 22/10/2026)
-Point 7 de « Ce qui attend », choisi par Maxime avant les deux autres. Choix fait avec lui : un lien mort est **signalé, jamais retiré** du site tout seul.
+Point 7 de « Ce qui attend », choisi par Maxitriangle avant les deux autres. Choix fait avec lui : un lien mort est **signalé, jamais retiré** du site tout seul.
 
 **Fonctionnement** (`includes/picks.php`, section « Link check ») :
 - une tâche planifiée WordPress, une fois par jour (`genre_atlas_check_picks`, programmée au premier chargement après la mise à jour, retirée à la désactivation). Chaque passage dure 20 s au plus, les liens vérifiés depuis le plus longtemps passant en premier ;
@@ -609,16 +614,16 @@ Point 7 de « Ce qui attend », choisi par Maxime avant les deux autres. Choix f
 
 **Banc** : 54 vérifications, dont 4 sur les liens. Les plateformes sont simulées par un mu-plugin (`fake-platforms.php`, `pre_http_request`) : une adresse qui contient `smoke-gone` répond 404, toute autre 200. La route `POST /wp-json/smoke/v1/check-picks {days}` lance la vérification comme si des jours avaient passé. Capture `10d-liens-morts.png`.
 
-**Chez Maxime, après publication** : mettre à jour l'extension, sans réimport. La première vérification part dans l'heure qui suit le premier chargement d'une page. Sur o2switch, WordPress lance ses tâches planifiées quand quelqu'un visite le site : il n'y a rien à régler.
+**Chez Maxitriangle, après publication** : mettre à jour l'extension, sans réimport. La première vérification part dans l'heure qui suit le premier chargement d'une page. Sur o2switch, WordPress lance ses tâches planifiées quand quelqu'un visite le site : il n'y a rien à régler.
 
 ## Visibilité : la page lisible par les moteurs (v0.15.0, publiée le 23/10/2026)
-Demande de Maxime : que les gens tombent par hasard sur le site. Constat sur le site en ligne (22/10/2026) :
+Demande de Maxitriangle : que les gens tombent par hasard sur le site. Constat sur le site en ligne (22/10/2026) :
 - le site était ouvert aux moteurs (robots.txt correct, aucun noindex, plan du site avec les 2 000 genres) ;
 - mais le HTML envoyé par le serveur ne contenait, pour un genre, que le nom, le parent, le texte et les enfants directs. Tout le reste était dessiné par le script ;
 - pas de résumé, pas de balises de partage, pas de données structurées, pas de favicon (`/favicon.ico` renvoyait le logo WordPress) ;
 - `/about/` avait pour canonique la carte.
 
-Choix fait avec Maxime : **un visiteur venu de Google arrive sur la fiche** (`/about/`), pas sur la carte.
+Choix fait avec Maxitriangle : **un visiteur venu de Google arrive sur la fiche** (`/about/`), pas sur la carte.
 
 **Ce que fait la v0.15.0** (`includes/seo.php`, `includes/glyph.php`) :
 - **Page écrite en HTML** avant le script : pour un genre, la fiche entière (lignée, texte et crédit Wikipedia, origine et époque, sous-genres, artistes clés, titres, propositions validées en `nofollow ugc`, sources, lien vers la carte et vers la correction). Pour l'accueil, une phrase et les 15 familles avec leurs sous-genres directs (environ 860 liens). La version texte est masquée tant que le script dessine (classe `ga-js` posée dans le `<head>`), puis montrée au bout de 4 s s'il n'a jamais rien dessiné. Elle reste visible sans script ;
@@ -650,7 +655,7 @@ Choix fait avec Maxime : **un visiteur venu de Google arrive sur la fiche** (`/a
 
 **Piège** : `pkill -f "php -S …"` a encore tué le shell pendant un essai à la main. Garder le PID du serveur et faire `kill $PID`.
 
-**Chez Maxime, après publication** :
+**Chez Maxitriangle, après publication** :
 - mettre à jour l'extension, sans réimport ;
 - Search Console n'a rien à refaire : le plan du site garde son adresse et donne maintenant les fiches ;
 - pour voir un aperçu de partage, coller l'adresse d'une fiche dans une conversation WhatsApp ou Slack. Les réseaux gardent en cache un aperçu déjà vu : le débogueur de partage de Facebook permet de le rafraîchir.
@@ -666,7 +671,7 @@ Choix fait avec Maxime : **un visiteur venu de Google arrive sur la fiche** (`/a
 **v0.15.1** : dans les images, la ponctuation était mal espacée (« EVERY -GENRE .COM », « 2,098 »). Chaque lettre avançait de la largeur de son propre dessin, et une lettre étroite (point, tiret, virgule, ·) laissait trop peu de place. Désormais, chaque lettre avance d'un pas fixe, celui de la police à chasse fixe (`genre_atlas_og_advance`). `GENRE_ATLAS_OG_DRAWING` est passé à 2 : toutes les images sont redessinées à leur prochaine visite, sous une nouvelle adresse.
 
 ## Page légale (v0.16.0, publiée le 23/10/2026)
-Choix faits avec Maxime :
+Choix faits avec Maxitriangle :
 - **anonyme** : un particulier qui publie un site non commercial peut ne donner que l'hébergeur (LCEN, art. 6-III-2) ;
 - **retirer le bandeau de cookies** ;
 - **retirer FormLayer** : il ne servait à rien, aucune page n'en utilise de formulaire.
@@ -699,10 +704,10 @@ Mise en œuvre :
 - la page tient en largeur mobile.
 Capture `12-legal.png`.
 
-**Chez Maxime, après la mise à jour** : désactiver puis supprimer **CookieAdmin**, **CookieAdmin Pro** et **FormLayer** (Extensions). Tant que CookieAdmin est actif, la page dit « aucun cookie » alors que le bandeau en pose un au clic.
+**Chez Maxitriangle, après la mise à jour** : désactiver puis supprimer **CookieAdmin**, **CookieAdmin Pro** et **FormLayer** (Extensions). Tant que CookieAdmin est actif, la page dit « aucun cookie » alors que le bandeau en pose un au clic.
 
 ## Matomo et le pied de page (v0.16.1, publiée le 23/10/2026)
-Deux remarques de Maxime après la v0.16.0 :
+Deux remarques de Maxitriangle après la v0.16.0 :
 - le lien légal doit être sur toutes les pages : il a choisi **en bas de chaque page** ;
 - la page disait « no audience measurement » alors que **Matomo est installé**.
 
@@ -720,14 +725,14 @@ Deux remarques de Maxime après la v0.16.0 :
 - pas de croisement ;
 - information et droit d'opposition.
 
-Les deux réglages à vérifier dans Matomo chez Maxime : **anonymisation des IP (2 octets)** et **suppression des anciennes données (25 mois au plus)**. Le texte de la page les affirme.
+Les deux réglages à vérifier dans Matomo chez Maxitriangle : **anonymisation des IP (2 octets)** et **suppression des anciennes données (25 mois au plus)**. Le texte de la page les affirme.
 
 **Banc** : 70 vérifications. Un mu-plugin `fake-matomo.php` joue Matomo (file `_paq`, pages comptées dans `window.__views`, refus en cookie `mtm_consent_removed`). Trois vérifications nouvelles :
 - le pied mène à la page légale sur la fiche, la carte, RANDOM, CONTACT et LEGEND ;
 - chaque page est comptée une fois, sans rechargement ;
 - le refus marche, ne pose que son cookie, et se reprend.
 
-**Chez Maxime, le 23/10/2026** :
+**Chez Maxitriangle, le 23/10/2026** :
 - réglages Matomo vérifiés (IP anonymisées, conservation de 25 mois au plus) ;
 - v0.16.1 publiée et installée ;
 - CookieAdmin, CookieAdmin Pro et FormLayer retirés.
@@ -739,16 +744,16 @@ Il reste à vérifier en ligne, au navigateur, le pied de chaque page et le comp
 - le pied « LEGAL NOTICE · PRIVACY · CREDITS » mène à `/legal/` sur l'accueil, la carte, la légende, la fiche, RANDOM, CONTACT, la page légale et la vue mobile ;
 - Matomo compte la page d'arrivée, puis la famille ouverte d'un clic sans rechargement, avec son adresse et son titre ;
 - le bouton de refus est sur la page légale.
-Les envois à `matomo.php` ont été interceptés par le script (`route.fulfill`), pour ne pas compter ces visites dans les statistiques de Maxime.
+Les envois à `matomo.php` ont été interceptés par le script (`route.fulfill`), pour ne pas compter ces visites dans les statistiques de Maxitriangle.
 
 **Piège : o2switch (`server: o2switch-PowerBoost-v3`) répond 429** à un Chromium sans tête après quelques pages, même espacées de 25 s, et parfois sur la page entière. Avec l'identité d'un Chrome ordinaire (`userAgent` de Chrome macOS), la même page passe sans refus, et `curl` aussi. Les visiteurs ne sont donc pas gênés. Pour une vérification en ligne : donner un `userAgent` ordinaire et intercepter Matomo. À surveiller dans Search Console (Paramètres → Statistiques sur l'exploration) et dans Bing : que les robots des moteurs ne reçoivent pas de 429.
 
-**Bing Webmaster Tools** : importé par Maxime depuis Search Console le 25/10/2026, sans DNS à refaire. Le plan du site y figure (vérifié par Maxime dans Sitemaps).
+**Bing Webmaster Tools** : importé par Maxitriangle depuis Search Console le 25/10/2026, sans DNS à refaire. Le plan du site y figure (vérifié par Maxitriangle dans Sitemaps).
 
 ## Genre City, le mini-jeu (25–26/10/2026, prototypes) — EN PAUSE depuis le 27/10/2026
-Idée de Maxime : une ville où l'on se promène, vue de dessus comme le premier Pokémon. Chaque genre y est un lieu, une entrée de menu y mène. Sources dans `prototypes/genre-city/` (voir son README) ; rien dans l'extension pour l'instant.
+Idée de Maxitriangle : une ville où l'on se promène, vue de dessus comme le premier Pokémon. Chaque genre y est un lieu, une entrée de menu y mène. Sources dans `prototypes/genre-city/` (voir son README) ; rien dans l'extension pour l'instant.
 
-**Décisions prises avec Maxime** :
+**Décisions prises avec Maxitriangle** :
 - **but** : faire découvrir les genres d'abord ; le jeu sert l'atlas ;
 - **hiérarchie** : la gare (une ligne par tuile de l'accueil) → une ville par famille → une rue par groupe éditorial → un bâtiment par genre, dont la taille suit le nombre de descendants → à l'intérieur, une porte par groupe ou sous-genre (8 au plus, regroupement de `atlas.js`). Les sous-genres sont des bâtiments, pas des villages ;
 - **direction artistique** : pixel art sur une grille de 16, la nuit, néons dans la couleur de la famille, pluie, reflets sur sol mouillé. L'écran de référence est la rue d'Electronic City (croquis, écran 2) ; une version plus « adulte » (personnages élancés, ou silhouettes) et une grande place en hub ont été essayées puis **refusées** : on garde les personnages ronds du croquis 03 ;
@@ -759,68 +764,68 @@ Idée de Maxime : une ville où l'on se promène, vue de dessus comme le premier
 - **poids** : le jeu aura sa propre page, son script ne se charge que là ;
 - **nom** : « Genre City » reste un titre de travail, entrée de menu courte (CITY) à confirmer.
 
-**Prototype 1** (lien d'aperçu privé envoyé à Maxime) :
+**Prototype 1** (lien d'aperçu privé envoyé à Maxitriangle) :
 - la gare : 15 escaliers, seule la ligne 01 est ouverte. La borne MAP mène au site ;
 - Electronic City, construite à partir des données : une rue par quartier, le panneau du quartier, l'escalier TERMINAL ;
 - l'intérieur de chacun des 392 genres et groupes, jusqu'au bout des branches ; le juke-box (vers LISTEN si la fiche a des artistes, sinon vers la page pour en proposer) et la borne ABOUT ;
 - commandes : flèches, WASD ou ZQSD, Espace ou Entrée pour lire, Échap pour fermer ; croix et boutons A et B à l'écran. Vérifié au navigateur, sur ordinateur et sur téléphone.
 
-**Ce qui reste** : avis de Maxime sur le prototype ; les 14 autres villes ; le son ; puis l'intégration dans l'extension (page `/city/`, entrée de menu, déclaration sur la page légale si quelque chose est gardé dans le navigateur).
+**Ce qui reste** : avis de Maxitriangle sur le prototype ; les 14 autres villes ; le son ; puis l'intégration dans l'extension (page `/city/`, entrée de menu, déclaration sur la page légale si quelque chose est gardé dans le navigateur).
 
-**Retours de Maxime sur le prototype 1 (26/10/2026)** et ce qui a changé (prototype 2) :
+**Retours de Maxitriangle sur le prototype 1 (26/10/2026)** et ce qui a changé (prototype 2) :
 - une flèche maintenue faisait repasser la porte : corrigé, il faut relâcher la touche après un passage ;
-- « ça fait couloir, pas ville » : la ville devient une **place centrale et des quartiers en étoile** (grille 3 × 3, 8 quartiers au plus, choix de Maxime) avec un panneau des directions ;
+- « ça fait couloir, pas ville » : la ville devient une **place centrale et des quartiers en étoile** (grille 3 × 3, 8 quartiers au plus, choix de Maxitriangle) avec un panneau des directions ;
 - « un enchaînement de portes fait labyrinthe » : la forme dépend de la profondeur (**choix « selon la taille »**) : kiosque lu au comptoir, maison à une salle où tout se voit, tour à ascenseur (un étage par groupe), arche vers un quartier en plein air pour les plus grands (Electronic Dance Music, House Music, Hardcore). Dans Electronic : 4 quartiers, 4 tours, 72 maisons ;
 - Maj ou B maintenu pour courir ;
-- « les bâtiments les plus à gauche ne s'affichent pas » : non reproduit (Chrome, ordinateur et téléphone). Question posée à Maxime : appareil, navigateur, capture ;
+- « les bâtiments les plus à gauche ne s'affichent pas » : non reproduit (Chrome, ordinateur et téléphone). Question posée à Maxitriangle : appareil, navigateur, capture ;
 - une DA par ville : retenue pour plus tard (Rock briques et entrepôts, Jazz art déco, Folk bourg, Latin façades colorées, Reggae bord de mer, Country désert…) ;
 - un genre ajouté dans WordPress : le prototype a une copie figée ; la version intégrée lira `/wp-json/genre-atlas/v1/tree` et le montrera seule. Chaque quartier garde sa case : un ajout n'agrandit que sa rue.
 
 **Prototype 3 (26/10/2026)** :
-- les arches (quartiers en plein air dans un genre) **désorientaient** Maxime ; les tours fonctionnent mieux : tout genre à groupes est une tour à ascenseur, plus haute à partir de 50 descendants. Un étage s'élargit si son groupe compte plus de 8 genres ;
-- le personnage est plus petit (16 × 22 au lieu de 18 × 27), à la demande de Maxime ;
-- **démo sonore** (`audio.js`) : boucles générées dans le navigateur, sans fichier ni service extérieur, et rien avant le bouton SOUND. Vérifié au navigateur que les voix apparaissent, montent avec la proximité et se coupent ; la qualité musicale reste à juger à l'oreille par Maxime.
+- les arches (quartiers en plein air dans un genre) **désorientaient** Maxitriangle ; les tours fonctionnent mieux : tout genre à groupes est une tour à ascenseur, plus haute à partir de 50 descendants. Un étage s'élargit si son groupe compte plus de 8 genres ;
+- le personnage est plus petit (16 × 22 au lieu de 18 × 27), à la demande de Maxitriangle ;
+- **démo sonore** (`audio.js`) : boucles générées dans le navigateur, sans fichier ni service extérieur, et rien avant le bouton SOUND. Vérifié au navigateur que les voix apparaissent, montent avec la proximité et se coupent ; la qualité musicale reste à juger à l'oreille par Maxitriangle.
 
-**À garder pour plus tard, demandé par Maxime : la musique réelle via Deezer.** Jouer en fondu les extraits de 30 secondes des titres que l'atlas connaît déjà (LISTEN), selon la même règle de proximité. Conditions : un choix explicite du joueur au départ (« musique réelle via Deezer »), puisque c'est un service extérieur appelé sans autre clic ; déclaration sur la page légale ; vérifier les conditions d'utilisation de l'API Deezer pour les extraits ; repli sur les boucles générées pour les genres sans titre.
+**À garder pour plus tard, demandé par Maxitriangle : la musique réelle via Deezer.** Jouer en fondu les extraits de 30 secondes des titres que l'atlas connaît déjà (LISTEN), selon la même règle de proximité. Conditions : un choix explicite du joueur au départ (« musique réelle via Deezer »), puisque c'est un service extérieur appelé sans autre clic ; déclaration sur la page légale ; vérifier les conditions d'utilisation de l'API Deezer pour les extraits ; repli sur les boucles générées pour les genres sans titre.
 
 **Prototype 3, correctifs (26/10/2026)** :
-- **écran noir sur Firefox en quittant la gare** : non reproduit ici (pas de Firefox dans les sessions). Cause probable : le halo des néons était flouté à chaque image sur toute la carte du lieu, trop lourd pour Firefox dans la ville. Il est désormais précalculé une fois par lieu (`bake`, au tiers de la taille, agrandi avec le reste). Garde-fou : un lieu qui ne se construit pas affiche son erreur au lieu de laisser l'écran noir. **La vraie cause**, révélée par ce garde-fou chez Maxime (« rows is null ») : `audio.js` déclarait `var AC` (le contexte audio), le même nom que le climatiseur dessiné sur les toits (`art.js`). Son coupé, `AC` valait `null` et la ville plantait, dans tous les navigateurs ; mes tests activaient le son et le masquaient. Renommé `audioCtx`. **Leçon** : les fichiers du prototype partagent une seule portée, vérifier les noms en double, et tester aussi son coupé ;
+- **écran noir sur Firefox en quittant la gare** : non reproduit ici (pas de Firefox dans les sessions). Cause probable : le halo des néons était flouté à chaque image sur toute la carte du lieu, trop lourd pour Firefox dans la ville. Il est désormais précalculé une fois par lieu (`bake`, au tiers de la taille, agrandi avec le reste). Garde-fou : un lieu qui ne se construit pas affiche son erreur au lieu de laisser l'écran noir. **La vraie cause**, révélée par ce garde-fou chez Maxitriangle (« rows is null ») : `audio.js` déclarait `var AC` (le contexte audio), le même nom que le climatiseur dessiné sur les toits (`art.js`). Son coupé, `AC` valait `null` et la ville plantait, dans tous les navigateurs ; mes tests activaient le son et le masquaient. Renommé `audioCtx`. **Leçon** : les fichiers du prototype partagent une seule portée, vérifier les noms en double, et tester aussi son coupé ;
 - les passants ont la taille du héros (16 px de large).
 
-**27/10/2026 : mis en pause par Maxime.** Le dernier prototype (version 3, avec les correctifs Firefox et son coupé) reste jouable à son lien d'aperçu privé ; `python3 prototypes/genre-city/build.py` le reconstruit. Rien à faire tant que Maxime ne le redemande pas.
+**27/10/2026 : mis en pause par Maxitriangle.** Le dernier prototype (version 3, avec les correctifs Firefox et son coupé) reste jouable à son lien d'aperçu privé ; `python3 prototypes/genre-city/build.py` le reconstruit. Rien à faire tant que Maxitriangle ne le redemande pas.
 
 ## Recul sur le projet : vers l'écoute et la communauté (28/10/2026)
-Demande de Maxime : prendre du recul. Le site plaît quand il le montre ; son objectif est qu'il soit **utile** et qu'il crée **une vraie communauté de passionnés de musique**, la plus large possible. Avant de faire venir du monde, il veut des fonctionnalités au point : la visibilité (point 8 de « Ce qui attend ») passe après. Mon avis ci-dessous coïncide avec ses idées ; chaque point sera repris et affiné avec lui, un par un.
+Demande de Maxitriangle : prendre du recul. Le site plaît quand il le montre ; son objectif est qu'il soit **utile** et qu'il crée **une vraie communauté de passionnés de musique**, la plus large possible. Avant de faire venir du monde, il veut des fonctionnalités au point : la visibilité (point 8 de « Ce qui attend ») passe après. Mon avis ci-dessous coïncide avec ses idées ; chaque point sera repris et affiné avec lui, un par un.
 
 **Ce qui est réussi** : l'identité (glyphes générés, fond noir, monospace), la rigueur (arbre cohérent, données rejouables, banc de test, référencement, vie privée), le moment (Every Noise at Once a fermé fin 2023).
 
 ### Ce qui ne va pas
 1. **Un bel objet à visiter, pas un lieu où revenir.** Une fois la carte explorée, rien ne fait revenir : contenu figé, rien de neuf, rien à soi, personne à retrouver.
-2. **On n'entend pas assez la musique** — le point essentiel pour Maxime. Every Noise marchait parce qu'un clic faisait entendre le genre. Ici, l'écoute est en bas de la fiche, un titre par artiste. Mesuré le 28/10/2026 sur les CSV : **781 genres sur 2 098 (37 %) n'ont aucun son** (aucun artiste clé avec une chanson) ; 1 317 en ont au moins un (Deezer ou YouTube), 1 239 au moins un jouable sur YouTube.
+2. **On n'entend pas assez la musique** — le point essentiel pour Maxitriangle. Every Noise marchait parce qu'un clic faisait entendre le genre. Ici, l'écoute est en bas de la fiche, un titre par artiste. Mesuré le 28/10/2026 sur les CSV : **781 genres sur 2 098 (37 %) n'ont aucun son** (aucun artiste clé avec une chanson) ; 1 317 en ont au moins un (Deezer ou YouTube), 1 239 au moins un jouable sur YouTube.
 3. **Les « Community picks » ne créent pas de communauté** : formulaire anonyme, validé à la main, sans nom ni trace ni reconnaissance pour qui propose.
 4. **On a caché ce dont les passionnés aiment débattre** : filiations et influences. L'arbre strict reste juste pour la carte, mais les désaccords n'ont nulle part où vivre.
 5. **Le contenu n'est pas à nous** : textes Wikipedia, liens Wikidata, 790 genres sans texte. Ce qui est unique, c'est la structure, le visuel et la sélection d'artistes. Il manque un point de vue humain.
 6. **Sur mobile, l'identité se perd** : arbre vertical correct mais banal, alors que le trafic venu des réseaux est surtout mobile.
-7. **Pas prêt pour l'affluence** : o2switch renvoie déjà des 429 à un navigateur automatique ; un passage en une de Reddit ou de Hacker News peut faire tomber le site. Toute la modération passe par Maxime.
+7. **Pas prêt pour l'affluence** : o2switch renvoie déjà des 429 à un navigateur automatique ; un passage en une de Reddit ou de Hacker News peut faire tomber le site. Toute la modération passe par Maxitriangle.
 
 ### Où je pousserais
 Phrase d'orientation proposée : « Le meilleur endroit pour entendre un genre en 30 secondes, et pour en parler entre passionnés. »
 - **A. Faire du site un instrument** : extrait audio au survol ou au toucher d'un nœud de la carte (extraits Deezer de 30 s) ; « radio de branche » qui joue en continu en descendant dans les sous-genres ; export d'un genre en playlist Spotify ou Deezer.
 - **B. Gardiens de genre** : des passionnés adoptent un genre (texte, artistes, morceaux d'entrée), avec leur nom sur la fiche. Règlerait les 790 genres sans texte, la relecture des artistes, le contenu emprunté à Wikipedia et la reconnaissance des contributeurs.
-- **C. Parcours** : chemins guidés d'un genre à un autre (« du delta blues à la drill en 12 étapes »), un morceau par étape ; d'abord écrits par Maxime, puis par la communauté.
+- **C. Parcours** : chemins guidés d'un genre à un autre (« du delta blues à la drill en 12 étapes »), un morceau par étape ; d'abord écrits par Maxitriangle, puis par la communauté.
 - **D. Ma carte à moi** : cocher les genres écoutés (« 312 / 2 098 explorés »), carte qui s'allume là où l'on est allé ; plus loin, connecter Last.fm ou Spotify pour voir son territoire musical et partager son glyphe personnel.
 - **E. Donner une place aux débats** : « Ce genre est-il bien rangé ? » avec vote sous chaque fiche ; influences en liste sur la fiche (toujours pas sur la carte).
 - **F. Des raisons de revenir** : genre du jour, derniers ajouts, lettre mensuelle.
 - **G. Commencer la communauté hors du site** : Discord ou subreddit avant de construire des comptes.
 
-### Décisions de Maxime (28/10/2026)
+### Décisions de Maxitriangle (28/10/2026)
 - **Priorités, dans cet ordre : A, D, E, F.** B, C et G restent des pistes, non écartées.
 - **Comptes utilisateurs** : à faire, et si possible **liés à Deezer, Spotify ou d'autres services**, pour créer ou importer des playlists et **les écouter sur le site en le parcourant**.
 - Les fonctionnalités d'abord, la venue du public ensuite.
 - Méthode : traiter chaque point avec lui et l'affiner avant toute évolution du code.
 
 ## Les genres muets : artistes MusicBrainz et exemples d'écoute (v0.17.0, 28/10/2026, pas encore publiée)
-Première étape du point A (« faire du site un instrument »), décidée avec Maxime : **combler les genres sans aucun son** avant le lecteur permanent et l'écoute au survol. Ordre convenu ensuite : la suite du point A (lecteur permanent, son au survol avec un bouton SOUND ON à activer une fois, radio de branche en extraits de 30 s avec le titre entier au clic), puis **l'expérience mobile et les comptes utilisateurs** (Maxime a des idées sur les deux).
+Première étape du point A (« faire du site un instrument »), décidée avec Maxitriangle : **combler les genres sans aucun son** avant le lecteur permanent et l'écoute au survol. Ordre convenu ensuite : la suite du point A (lecteur permanent, son au survol avec un bouton SOUND ON à activer une fois, radio de branche en extraits de 30 s avec le titre entier au clic), puis **l'expérience mobile et les comptes utilisateurs** (Maxitriangle a des idées sur les deux).
 
 **Contraintes vérifiées le 28/10/2026** (à revérifier avant de construire les comptes) :
 - **Spotify** : depuis février 2026, une application en mode développement est limitée à 5 utilisateurs (et son auteur doit être Premium). L'accès élargi est réservé aux entreprises qui ont au moins 250 000 utilisateurs actifs par mois. Lire Spotify sur le site pour tout le monde est donc impossible.
@@ -864,7 +869,7 @@ Deux corrections du banc :
 
 **Piège rencontré, encore** : arrêter un script avec `for p in $(pgrep -f "[a]rtists-mb.py")` dans une commande qui contient aussi `data/artists-mb.py` tue le shell, car le motif se retrouve dans la commande elle-même. Viser la commande exacte : `pgrep -f "python3 -u data/[a]rtists-mb"`.
 
-**Chez Maxime, après publication** :
+**Chez Maxitriangle, après publication** :
 1. mettre à jour l'extension ;
 2. réimporter **`genre-import.csv` puis `artist-import.csv`** (Genres → Import CSV), dans cet ordre ;
 3. ouvrir **Genres → Listening examples** : 488 genres attendent une décision, à son rythme.
@@ -872,7 +877,7 @@ Deux corrections du banc :
 Rien ne s'affiche avant qu'il accepte. Les 476 nouveaux artistes s'affichent sans photo.
 
 ## Lecteur permanent et son au survol (v0.18.0, 29/10/2026, pas encore publiée)
-La v0.17.0 est publiée et installée chez Maxime, avec les deux CSV réimportés (29/10/2026). Deuxième étape du point A, selon les choix faits avec lui le 28/10 : un bouton SOUND ON à activer une fois, puis le son au survol, et un lecteur qui continue pendant la navigation.
+La v0.17.0 est publiée et installée chez Maxitriangle, avec les deux CSV réimportés (29/10/2026). Deuxième étape du point A, selon les choix faits avec lui le 28/10 : un bouton SOUND ON à activer une fois, puis le son au survol, et un lecteur qui continue pendant la navigation.
 
 **Ce que fait la v0.18.0** :
 - **SOUND ON / SOUND OFF**, dans l'en-tête, seulement sur un écran large avec une souris. Allumé, il joue **30 secondes** d'un genre quand le pointeur reste 350 ms sur lui (nœuds et feuilles de la carte, tuiles, liste, sous-genres du panneau, résultats de recherche). Un balayage rapide reste silencieux. Chaque nouveau survol du même genre passe à la chanson suivante. Le choix est gardé dans le stockage local du navigateur (`ga-sound`), pas dans un cookie. La carte rappelle l'état sous son titre ;
@@ -904,9 +909,9 @@ Captures `14-son.png` et `14b-son-mobile.png`.
 
 **Limite connue** : sur une nouvelle visite avec SOUND ON déjà choisi, le navigateur refuse de jouer un son avant le premier clic sur la page. La barre s'ouvre alors en pause, avec ▶.
 
-**Chez Maxime, après publication** : mettre à jour l'extension, sans réimport. L'arbre se reconstruit seul (nouvelle clé de cache).
+**Chez Maxitriangle, après publication** : mettre à jour l'extension, sans réimport. L'arbre se reconstruit seul (nouvelle clé de cache).
 
-**Radio de branche** (ajoutée à la v0.18.0 à la demande de Maxime, avant publication) :
+**Radio de branche** (ajoutée à la v0.18.0 à la demande de Maxitriangle, avant publication) :
 - bouton **RADIO <genre> · NN GENRES ◉** sur le panneau et sur mobile, quand au moins deux genres de la branche ont un extrait ;
 - elle joue un extrait par genre, le genre lui-même et tous ses descendants, **dans un ordre mélangé**, puis passe au genre suivant à la fin de l'extrait. Une fois la liste finie, elle la remélange ;
 - **une tuile ferme la lignée**, comme pour le tirage au hasard : la radio de Rock laisse Metal et Punk à la leur ;
@@ -917,7 +922,7 @@ Captures `14-son.png` et `14b-son-mobile.png`.
 Pistes non faites : un bouton radio sur les tuiles de l'accueil (une tuile est un lien, et un bouton ne peut pas y être imbriqué) et sur la fiche ; surligner sur la carte le genre en cours.
 
 ## Les extraits ne jouaient pas en ligne (v0.18.1, 29/10/2026)
-Vu par Maxime sur le site, juste après la v0.18.0 : HEAR et RADIO ne font rien, même avec SOUND ON. L'adresse `/wp-json/genre-atlas/v1/sound/<id>` répondait 404 (« No preview ») pour tous les genres.
+Vu par Maxitriangle sur le site, juste après la v0.18.0 : HEAR et RADIO ne font rien, même avec SOUND ON. L'adresse `/wp-json/genre-atlas/v1/sound/<id>` répondait 404 (« No preview ») pour tous les genres.
 
 **Cause** : Deezer renvoie sa page d'accueil en HTML, au lieu des données du titre, à toute requête dont l'agent commence par « WordPress/ ». C'est l'agent que `wp_remote_get` envoie par défaut. Le banc ne l'avait pas vu, parce que son faux Deezer répondait à tout le monde.
 
@@ -929,12 +934,12 @@ Vu par Maxime sur le site, juste après la v0.18.0 : HEAR et RADIO ne font rien,
 
 **Leçon** : vérifier depuis le site en ligne, et pas seulement au banc, toute API extérieure appelée par le serveur (`curl -A "WordPress/6.8; https://every-genre.com"` reproduit l'appel). Les liens vérifiés de `picks.php` passent par le même `wp_remote_get`, mais une page HTML y vaut réponse, ce qui suffit.
 
-**Chez Maxime** : mettre à jour l'extension, sans réimport.
+**Chez Maxitriangle** : mettre à jour l'extension, sans réimport.
 
-**Publiée et vérifiée le 29/10/2026** : v0.18.1 installée chez Maxime, le son marche. Vérifié en ligne : `/wp-json/genre-atlas/v1/sound/2108` renvoie « Lip up Fatty » de Bad Manners (2 Tone) avec son extrait Deezer. Avis de Maxime : « le lecteur est parfait ». Il reste des améliorations d'UX, qu'il veut voir plus tard ; les lui demander le moment venu.
+**Publiée et vérifiée le 29/10/2026** : v0.18.1 installée chez Maxitriangle, le son marche. Vérifié en ligne : `/wp-json/genre-atlas/v1/sound/2108` renvoie « Lip up Fatty » de Bad Manners (2 Tone) avec son extrait Deezer. Avis de Maxitriangle : « le lecteur est parfait ». Il reste des améliorations d'UX, qu'il veut voir plus tard ; les lui demander le moment venu.
 
 ## Carte mobile pivotée : maquette (29/10/2026)
-Remarque de Maxime : sur téléphone, il n'y a pas de carte avec les nœuds, seulement la liste, « moins visuelle et moins fluide ».
+Remarque de Maxitriangle : sur téléphone, il n'y a pas de carte avec les nœuds, seulement la liste, « moins visuelle et moins fluide ».
 
 **Choix faits avec lui** :
 - **la carte pivotée** : la lignée en haut (deux niveaux au plus, puis « ↑ NN LEVELS ABOVE »), le genre au centre en grand, ses sous-genres en éventail dessous, en deux rangées de 4 au plus. On garde les règles de la carte : 8 nœuds au plus, les mêmes groupes éditoriaux ;
@@ -944,9 +949,9 @@ Remarque de Maxime : sur téléphone, il n'y a pas de carte avec les nœuds, seu
 
 Écarté : la roue complète en petit (les noms se chevauchent sur 390 px) et une roue qu'on fait tourner du doigt (trop proche du cadran supprimé en v0.7.0).
 
-**Maquette cliquable**, privée, à ouvrir sur téléphone : https://claude.ai/artifact/5Jj4R5UVypbHYSRe2fK4wr. Elle contient les 2 098 vrais genres (arbre du site en ligne du 29/10), ainsi que le code des glyphes et des groupes copié d'`atlas.js`. Le son y est simulé. Les fiches ouvrent le vrai site. Le placement de l'éventail se fait en deux temps : on mesure d'abord le bloc du nom au centre, puis on place les rangées et les liens dessous. En attente des retours de Maxime avant de l'intégrer à l'extension.
+**Maquette cliquable**, privée, à ouvrir sur téléphone : https://claude.ai/artifact/5Jj4R5UVypbHYSRe2fK4wr. Elle contient les 2 098 vrais genres (arbre du site en ligne du 29/10), ainsi que le code des glyphes et des groupes copié d'`atlas.js`. Le son y est simulé. Les fiches ouvrent le vrai site. Le placement de l'éventail se fait en deux temps : on mesure d'abord le bloc du nom au centre, puis on place les rangées et les liens dessous. En attente des retours de Maxitriangle avant de l'intégrer à l'extension.
 
-**Intégrée au site (v0.19.0, 29/10/2026, pas encore publiée)**. Maxime a trouvé la maquette « parfaite », sans retouche demandée.
+**Intégrée au site (v0.19.0, 29/10/2026, pas encore publiée)**. Maxitriangle a trouvé la maquette « parfaite », sans retouche demandée.
 - **Script** : `viewMobileMap()` dessine la lignée, le centre et les nœuds. `layoutMobileMap()` les place ensuite, une fois le nom du centre mesuré (rangées, liens, hauteur). `glide()` fait glisser le nœud touché au centre. L'appui long passe par `pointerdown` et `hear(id, false, true)`, et le clic qui suit est avalé. `S.mview` vaut `map` (par défaut) ou `list` ; la liste est l'ancien `viewMobile()`, avec le même bouton MAP / LIST.
 - Le genre affiché au centre est le genre ouvert s'il y en a un (`S.open || S.centre`) : arriver sur l'adresse d'un genre le montre au centre, pas son parent.
 - **CLAUDE.md** : la règle « Mobile : un seul arbre vertical » est remplacée par la carte pivotée.
@@ -958,12 +963,12 @@ Remarque de Maxime : sur téléphone, il n'y a pas de carte avec les nœuds, seu
   
   Captures `07-mobile.png` (carte), `07c-mobile-liste.png` et `14d-appui-long.png`.
 
-**Chez Maxime, après publication** : mettre à jour l'extension, sans réimport.
+**Chez Maxitriangle, après publication** : mettre à jour l'extension, sans réimport.
 
 ## Titres entiers sur YouTube par défaut (v0.20.0, 30/10/2026, pas encore publiée)
-v0.19.0 publiée ; la carte pivotée marche sur le téléphone de Maxime.
+v0.19.0 publiée ; la carte pivotée marche sur le téléphone de Maxitriangle.
 
-**Demande de Maxime** : écouter les titres en entier, idéalement en se connectant à sa plateforme (il a Deezer). **Constat, vérifié le 29/10/2026** :
+**Demande de Maxitriangle** : écouter les titres en entier, idéalement en se connectant à sa plateforme (il a Deezer). **Constat, vérifié le 29/10/2026** :
 - **Deezer** : le lecteur intégrable (widget) est limité à 30 s pour la musique, même pour un abonné connecté. Et plus aucune nouvelle application n'est acceptée, donc pas de connexion « avec Deezer ».
 - **Spotify** : en mode développeur, 5 comptes au plus, ajoutés à la main (le 6e visiteur est refusé, même avec son propre abonnement), et Premium exigé. L'accès élargi est réservé aux entreprises d'au moins 250 000 utilisateurs par mois.
 - **Apple Music** : possible (MusicKit JS, compte développeur à 99 $ par an), mais pour ses seuls abonnés.
@@ -972,7 +977,7 @@ v0.19.0 publiée ; la carte pivotée marche sur le téléphone de Maxime.
 
 À garder pour l'étape « comptes ».
 
-**Choix de Maxime** (toutes mes recommandations) :
+**Choix de Maxitriangle** (toutes mes recommandations) :
 1. **titre entier par défaut** ; le survol garde l'extrait, puisqu'un titre YouTube par survol serait lent et chargé de pubs ;
 2. **vidéo visible en petit**, pas masquée. Les règles de YouTube l'exigent (200 × 200 au moins), et une pub jouée sans être vue passe pour du trafic invalide, la sanction la plus rapide ;
 3. **lecteur youtube.com** (et non plus youtube-nocookie.com), pour que les abonnés **YouTube Premium** connectés n'aient pas de pubs. YouTube peut alors poser ses cookies : le clic sur HEAR, RADIO, PLAY ou un appui long vaut choix, et la barre l'annonce la première fois.
@@ -999,20 +1004,20 @@ v0.19.0 publiée ; la carte pivotée marche sur le téléphone de Maxime.
 
 Capture `14e-titre-entier.png`. La vérification « pas d'éclair » a encore échoué une fois par lenteur, puis passé deux fois : à surveiller.
 
-**Chez Maxime, après publication** : mettre à jour l'extension, sans réimport. À vérifier sur le vrai site : que YouTube joue bien dans la carte, qu'une pub éventuelle s'y affiche, et que la barre suit.
+**Chez Maxitriangle, après publication** : mettre à jour l'extension, sans réimport. À vérifier sur le vrai site : que YouTube joue bien dans la carte, qu'une pub éventuelle s'y affiche, et que la barre suit.
 
-**Vidéo sur téléphone** (question de Maxime avant la PR) : le carré de 200 × 200 flottait au-dessus de la barre et cachait la moitié de l'écran (OPEN DOSSIER, HEAR). Choix de Maxime : **intégrer la vidéo dans la barre**. Sous 900 px, pendant un titre entier, la barre passe en grille : la vidéo à gauche (200 × 200), le titre, l'artiste et les boutons à droite. La page gagne 208 px de marge en bas, ce qui la raccourcit sans rien cacher. Classes `ga-bar-video` sur la barre et `ga-barred-video` sur la page, posées par `video()`. Sur ordinateur, le carré reste au-dessus de la barre. Au passage, le bouton HEAR coupe le nom du genre plutôt que de le faire chevaucher « FULL TRACK ». Banc : 85 vérifications, dont « un titre entier met la vidéo dans la barre, la page reste lisible jusqu'en bas ». Capture `14f-video-mobile.png`.
+**Vidéo sur téléphone** (question de Maxitriangle avant la PR) : le carré de 200 × 200 flottait au-dessus de la barre et cachait la moitié de l'écran (OPEN DOSSIER, HEAR). Choix de Maxitriangle : **intégrer la vidéo dans la barre**. Sous 900 px, pendant un titre entier, la barre passe en grille : la vidéo à gauche (200 × 200), le titre, l'artiste et les boutons à droite. La page gagne 208 px de marge en bas, ce qui la raccourcit sans rien cacher. Classes `ga-bar-video` sur la barre et `ga-barred-video` sur la page, posées par `video()`. Sur ordinateur, le carré reste au-dessus de la barre. Au passage, le bouton HEAR coupe le nom du genre plutôt que de le faire chevaucher « FULL TRACK ». Banc : 85 vérifications, dont « un titre entier met la vidéo dans la barre, la page reste lisible jusqu'en bas ». Capture `14f-video-mobile.png`.
 
-**Publiée et vérifiée le 02/11/2026** : la v0.20.0 est installée chez Maxime. Les titres entiers marchent sur ordinateur et sur téléphone ; selon lui, « c'est parfait ». Prochaine étape : les comptes utilisateurs.
+**Publiée et vérifiée le 02/11/2026** : la v0.20.0 est installée chez Maxitriangle. Les titres entiers marchent sur ordinateur et sur téléphone ; selon lui, « c'est parfait ». Prochaine étape : les comptes utilisateurs.
 
 ## Comptes utilisateurs (v0.21.0, 03/11/2026, pas encore publiée)
-**Décisions de Maxime** (02 et 03/11/2026) :
+**Décisions de Maxitriangle** (02 et 03/11/2026) :
 - des **favoris** pour les genres (☆) et les titres (♥ dans la barre), pas pour les artistes, qui n'ont pas de page à eux ;
 - un genre compte comme **écouté** au bout de **20 secondes** d'un de ses titres ;
 - **un vrai compte**, complet, avec mot de passe, **Google et Facebook**, et tout ce qu'il faut pour être en règle sur les données ;
 - **profil privé par défaut**, public en un clic, pages non référencées ;
 - **historique d'écoute complet**, mais au choix du membre (éteint par défaut) ;
-- **pas d'étape « dans le navigateur »** : Maxime l'a arrêtée en cours. Un visiteur sans compte qui clique ☆ ou ♥ est envoyé vers la connexion, et rien n'est gardé pour lui ;
+- **pas d'étape « dans le navigateur »** : Maxitriangle l'a arrêtée en cours. Un visiteur sans compte qui clique ☆ ou ♥ est envoyé vers la connexion, et rien n'est gardé pour lui ;
 - le pseudo est demandé à l'inscription, unique, et c'est lui que montre le profil public ; l'e-mail n'est jamais affiché.
 
 **Comment c'est fait** :
@@ -1082,24 +1087,24 @@ Capture `14e-titre-entier.png`. La vérification « pas d'éclair » a encore é
 
 Captures `16a-connexion.png`, `16-compte.png` et `16b-profil-public.png`.
 
-**Chez Maxime, après publication** :
+**Chez Maxitriangle, après publication** :
 1. Mettre à jour l'extension. Aucun réimport.
 2. Vérifier que l'adresse de Genres → Settings → Contact form est bien `contact@every-genre.com`, puis SPF et DKIM dans cPanel (E-mail Deliverability).
 3. Créer un compte de test avec une autre adresse que celle de l'administrateur, et vérifier que l'e-mail de confirmation arrive.
 4. Créer les clés Google et Facebook (`docs/connexion-google-facebook.md`), guidé pas à pas.
 
-**Publiée le 03/11/2026** : la v0.21.0 est installée chez Maxime, avec l'adresse de contact `contact@every-genre.com`.
+**Publiée le 03/11/2026** : la v0.21.0 est installée chez Maxitriangle, avec l'adresse de contact `contact@every-genre.com`.
 - **Un compte de test avec une autre adresse fonctionne** : l'e-mail de confirmation arrive, et le lien connecte.
-- **Incident vers agencecinq.com** : aucun e-mail reçu à `maxime@agencecinq.com`, même en spam. Le compte avait pourtant été créé et le message « Almost there… » s'était affiché.
-- **Le diagnostic** : dans cPanel → Suivi de la livraison, le statut est « defer », avec « retry time not reached for any host for 'agencecinq.com' ». Le serveur `lit.o2switch.net` (compte `poqi9653`) n'envoie pas cet e-mail directement à Google (MX `smtp.google.com`) : il le route vers `smtp.jabatus.fr` (109.234.163.11), le relais d'o2switch. Ce relais était déjà en échec avant le premier essai, et le message ID est `1xOG6V-00000002OEY-0qnK`. Le site n'est pas en cause : l'expéditeur `contact@every-genre.com`, le DKIM signé, SPF, DKIM et DMARC du domaine sont tous en place (vérifié le 03/11). Agencecinq.com est peut-être, ou a été, hébergé lui aussi chez o2switch.
-- **La suite** : Maxime a ouvert un ticket chez o2switch le 03/11/2026, sans réponse pour l'instant. Pour joindre o2switch : l'espace client, « Support & Assistance », ou le 04 44 44 60 40.
+- **Incident vers une autre adresse de Maxitriangle** : aucun e-mail reçu, même en spam. Le compte avait pourtant été créé et le message « Almost there… » s'était affiché.
+- **Le diagnostic** : dans cPanel → Suivi de la livraison, le statut est « defer », avec « retry time not reached for any host ». L'e-mail passe par le relais d'o2switch, déjà en échec avant le premier essai. Le site n'est pas en cause : l'expéditeur `contact@every-genre.com`, SPF, DKIM et DMARC du domaine sont tous en place (vérifié le 03/11).
+- **La suite** : Maxitriangle a ouvert un ticket chez o2switch le 03/11/2026, sans réponse pour l'instant. Pour joindre o2switch : l'espace client, « Support & Assistance », ou le 04 44 44 60 40.
 - **Pour un prochain problème d'e-mail** : regarder d'abord cPanel → Suivi de la livraison (une ligne par envoi, et le détail en cliquant sur « i »), puis les enregistrements DNS (`curl "https://dns.google/resolve?name=every-genre.com&type=TXT"`).
 
-**Google et Facebook : mis de côté le 03/11/2026.** Maxime préfère rester pour l'instant sur l'inscription par e-mail : « on verra plus tard ». Tout est prêt dans l'extension, et le guide `docs/connexion-google-facebook.md` attend. Sans clés, aucun bouton ne s'affiche. La page légale ne parle de Google et Facebook que lorsque des clés sont réglées : le paragraphe et la mention dans la description des comptes dépendent de `genre_atlas_oauth_ready()`, en attente de la prochaine version. Le projet Google « every-genre » n'a pas été créé. **Ne pas relancer sans demande de Maxime.**
+**Google et Facebook : mis de côté le 03/11/2026.** Maxitriangle préfère rester pour l'instant sur l'inscription par e-mail : « on verra plus tard ». Tout est prêt dans l'extension, et le guide `docs/connexion-google-facebook.md` attend. Sans clés, aucun bouton ne s'affiche. La page légale ne parle de Google et Facebook que lorsque des clés sont réglées : le paragraphe et la mention dans la description des comptes dépendent de `genre_atlas_oauth_ready()`, en attente de la prochaine version. Le projet Google « every-genre » n'a pas été créé. **Ne pas relancer sans demande de Maxitriangle.**
 
 
 ## 100 artistes par genre, SUGGEST, YouTube seul (v0.22.0, 03-04/11/2026)
-Demande de Maxime : « BEAUCOUP plus d'artistes », 100 par genre, la section COMMUNITY PICKS remplacée par un lien bien visible, Bandcamp en lien, puis « enlever les 30 s de preview » pour ne garder que YouTube. « Art music » reste comme il est (pas de tuile Classical, décidé). Essai sur **Electronic** d'abord, pour mesurer.
+Demande de Maxitriangle : « BEAUCOUP plus d'artistes », 100 par genre, la section COMMUNITY PICKS remplacée par un lien bien visible, Bandcamp en lien, puis « enlever les 30 s de preview » pour ne garder que YouTube. « Art music » reste comme il est (pas de tuile Classical, décidé). Essai sur **Electronic** d'abord, pour mesurer.
 
 **La fiche** : KEY ARTISTS (les 8 premiers du classement, avec photo, de A à Z), LISTEN, **MORE ARTISTS** (le reste, jusqu'à 100, de A à Z, avec ▶ quand la chanson a une vidéo, liens DEEZER et BANDCAMP — recherche Bandcamp, pas d'API), puis **SUGGEST** : le bouton « + SUGGEST A BAND OR AN ARTIST FOR THIS GENRE ». Les propositions ne portent plus que sur des artistes ; validées, elles rejoignent MORE ARTISTS (« SUGGESTED BY … », lien en `nofollow ugc`). Les anciennes playlists validées ne s'affichent plus.
 
@@ -1116,14 +1121,14 @@ Electronic avant / après (artistes par genre) : aucun 80 → 51 ; 1 à 7 : 270 
 **Son** : plus d'extraits Deezer. Le survol avec SOUND ON joue le titre entier sur YouTube ; un titre lancé en pointant cède au genre pointé ensuite, pas un titre lancé à la main ni la radio. Un genre ne s'entend que si une de ses chansons a une vidéo. Le site n'appelle plus Deezer.
 
 **Suite** :
-- Maxime regarde le résultat en ligne sur Electronic, puis on lance les 12 autres familles (`artists-wide.txt`, puis `artists-cross.py` avec les QID des familles, puis `wide-songs.py`, puis `artists-build.py`) : compter 4 à 5 h de session par grosse famille ;
+- Maxitriangle regarde le résultat en ligne sur Electronic, puis on lance les 12 autres familles (`artists-wide.txt`, puis `artists-cross.py` avec les QID des familles, puis `wide-songs.py`, puis `artists-build.py`) : compter 4 à 5 h de session par grosse famille ;
 - relancer `artists-cross.py` ajoute 25 artistes MusicBrainz de plus par genre ;
-- 1 046 artistes élargis n'ont pas de vidéo : repli possible par la chaîne YouTube officielle quand Wikidata la connaît (proposé à Maxime, pas décidé) ;
+- 1 046 artistes élargis n'ont pas de vidéo : repli possible par la chaîne YouTube officielle quand Wikidata la connaît (proposé à Maxitriangle, pas décidé) ;
 - photos : seulement pour les essentiels ; les artistes élargis devenus essentiels (genres sans 8 choix à la main) n'en ont pas.
 
 
 ## Rock, Metal, Punk, Hip hop et Pop (v0.23.0, 04-11/11/2026)
-Demande de Maxime : « Lancer les autres familles », puis « publie dès que Rock, Hip hop et Pop sont prêts ». Même chaîne que pour Electronic.
+Demande de Maxitriangle : « Lancer les autres familles », puis « publie dès que Rock, Hip hop et Pop sont prêts ». Même chaîne que pour Electronic.
 
 - **Tuiles** : Metal et Punk sont des tuiles, donc des familles à part. `artists-wide.py` et `artists-cross.py` ne descendent plus dans un enfant à tuile quand ils parcourent une famille (sinon Metal était compté deux fois, sous Rock et seul). Les liens en double sont retirés.
 - **Fusion** : `artists-cross.py` garde tels quels les genres des familles déjà passées (`mine = set(order)`) ; on peut donc passer les familles une par une.
@@ -1145,7 +1150,7 @@ Artistes par genre, dans `genre-artists-checked.csv` (avant les choix à la main
 
 
 ## Les 9 dernières familles (v0.24.0, 11-13/11/2026)
-Demande de Maxime : « Lance toutes les familles d'un coup ». Même chaîne, un seul passage de `artists-cross.py` pour les 9 familles (1 077 genres, environ 2 jours avec les redémarrages du conteneur, repris chaque fois depuis le cache), puis `wide-songs.py` et `artists-build.py`. Les lignes des familles déjà passées sont inchangées.
+Demande de Maxitriangle : « Lance toutes les familles d'un coup ». Même chaîne, un seul passage de `artists-cross.py` pour les 9 familles (1 077 genres, environ 2 jours avec les redémarrages du conteneur, repris chaque fois depuis le cache), puis `wide-songs.py` et `artists-build.py`. Les lignes des familles déjà passées sont inchangées.
 
 | Famille | Genres | 0 | 1-7 | 8-29 | 30-99 | 100 | Liens |
 |---|---|---|---|---|---|---|---|
@@ -1167,7 +1172,7 @@ Folk, Latin et Art music ont beaucoup de genres à 0 : musiques régionales ou t
 
 
 ## Combler les trous (v0.25.0, 14/11/2026)
-Demande de Maxime : « Ok, comble les trous ». Diagnostic avant : 424 genres sans aucun artiste sur le site, 664 avec 1 à 7.
+Demande de Maxitriangle : « Ok, comble les trous ». Diagnostic avant : 424 genres sans aucun artiste sur le site, 664 avec 1 à 7.
 
 - **Deuxième passage** de `artists-cross.py` sur les 15 racines (13 familles, Metal, Punk) : 25 artistes MusicBrainz de plus par genre encore sous 100.
 - **Étape 3, nouvelle** : un genre resté sous 8 reprend les artistes que Wikidata y range et que MusicBrainz ne connaît pas ou n'a jamais étiquetés (source `wikidata`, 1 049 liens). Rien ne les confirme, rien ne les contredit ; les stars rangées par erreur (Cher en house) restent dehors puisque MusicBrainz les étiquette. Échantillon relu : gaita zuliana → Betulio Medina, funaná → Mayra Andrade, kan ha diskan → Nanda Troadeg, kuduro → DJ Nigga Fox.
@@ -1185,25 +1190,25 @@ Genres par nombre d'artistes sur le site (`artist-import.csv`, choix à la main 
 
 
 ## Améliorations UX (à partir de v0.26.0, 25/11/2026)
-Retours de Maxime : le site marche et a des visites, mais les fonctionnalités sont cachées ; un seul compte créé et une seule suggestion. Ses notes, triées en cinq points, dans l'ordre décidé avec lui :
+Retours de Maxitriangle : le site marche et a des visites, mais les fonctionnalités sont cachées ; un seul compte créé et une seule suggestion. Ses notes, triées en cinq points, dans l'ordre décidé avec lui :
 
 1. **Écouter et le mot « dossier »** — fait en v0.26.0.
 2. **La page d'un genre** : l'écoute en haut (moins de défilement), une seule section ARTISTS (les 8 essentiels en photo puis les autres en liste, chacun jouable) au lieu de KEY ARTISTS / LISTEN / MORE ARTISTS.
-3. **Favoris et suggestions mis en avant** : ☆ devient « ☆ SAVE », qui invite un visiteur sans compte à en créer un ; « + SUGGEST AN ARTIST » dans l'en-tête de ARTISTS et en fin de liste. Question posée à Maxime : combien de visites par mois (pour juger en taux, pas en nombre).
+3. **Favoris et suggestions mis en avant** : ☆ devient « ☆ SAVE », qui invite un visiteur sans compte à en créer un ; « + SUGGEST AN ARTIST » dans l'en-tête de ARTISTS et en fin de liste. Question posée à Maxitriangle : combien de visites par mois (pour juger en taux, pas en nombre).
 4. **Menu et page About** : retirer INDEX (le logo ramène à l'accueil ; proposé de garder le logo, éventuellement « EVERY GENRE ») ; MY ATLAS devient SIGN IN pour un visiteur, le pseudo une fois connecté ; **une page ABOUT** (décidé) : le projet, « How it works », la lecture des glyphes (LEGEND y est fusionnée). Menu visé : ABOUT · RANDOM · CONTACT · SIGN IN.
 5. **My atlas** : chaque famille se déplie sur ses genres écoutés ; réglages du compte en bas.
 
 ### v0.26.0 : l'écoute
-- **Un seul bouton ▶ LISTEN** (choix de Maxime : « genre puis sous-genres »), en tête et en couleur pleine dans le panneau, la liste et le mobile : `tune()` met le genre d'abord, puis ses sous-genres mélangés (arrêt aux tuiles, comme l'ancienne radio) ; un genre sans sous-genre enchaîne ses chansons. Le petit texte dit ce qu'on entend (« THIS GENRE + 12 SUBGENRES »). La barre affiche « GENRE 03/12 » au lieu de « RADIO … ». HEAR et RADIO n'existent plus.
-- **GENRE PAGE** (choix de Maxime) remplace OPEN DOSSIER, sous LISTEN, en bouton secondaire, avec « ARTISTS · STORY ».
-- **Plus de lecture au survol (SOUND ON/OFF) ni à l'appui long** sur téléphone (demande de Maxime : « pas de vraie plus-value ») ; le bouton SOUND quitte le menu. Page légale et registre RGPD mis à jour (un réglage local de moins).
+- **Un seul bouton ▶ LISTEN** (choix de Maxitriangle : « genre puis sous-genres »), en tête et en couleur pleine dans le panneau, la liste et le mobile : `tune()` met le genre d'abord, puis ses sous-genres mélangés (arrêt aux tuiles, comme l'ancienne radio) ; un genre sans sous-genre enchaîne ses chansons. Le petit texte dit ce qu'on entend (« THIS GENRE + 12 SUBGENRES »). La barre affiche « GENRE 03/12 » au lieu de « RADIO … ». HEAR et RADIO n'existent plus.
+- **GENRE PAGE** (choix de Maxitriangle) remplace OPEN DOSSIER, sous LISTEN, en bouton secondaire, avec « ARTISTS · STORY ».
+- **Plus de lecture au survol (SOUND ON/OFF) ni à l'appui long** sur téléphone (demande de Maxitriangle : « pas de vraie plus-value ») ; le bouton SOUND quitte le menu. Page légale et registre RGPD mis à jour (un réglage local de moins).
 - La vidéo YouTube flottante (200 × 200) se met à gauche du panneau, dans le coin de la carte : à droite, elle couvrait GENRE PAGE.
 - Banc : 98 vérifications (les tests du survol remplacés par « pointer ne joue rien » et « LISTEN joue d'abord le genre »).
 
 ### v0.27.0 : la page d'un genre, SAVE et SUGGEST (points 2 et 3)
-Maxime : 600 visiteurs uniques et 3 000 pages vues par mois environ (5 pages par visite) ; 1 compte et 1 suggestion, soit 0,17 %. Objectif proposé : 1 à 2 % de comptes (6 à 12 par mois), quelques suggestions par mois ; juger en taux.
+Maxitriangle : 600 visiteurs uniques et 3 000 pages vues par mois environ (5 pages par visite) ; 1 compte et 1 suggestion, soit 0,17 %. Objectif proposé : 1 à 2 % de comptes (6 à 12 par mois), quelques suggestions par mois ; juger en taux.
 
-Choix de Maxime : les 8 essentiels seuls puis SHOW ALL ; LISTEN de la fiche comme sur la carte ; points 2 et 3 ensemble ; une petite fenêtre d'invitation sur SAVE.
+Choix de Maxitriangle : les 8 essentiels seuls puis SHOW ALL ; LISTEN de la fiche comme sur la carte ; points 2 et 3 ensemble ; une petite fenêtre d'invitation sur SAVE.
 
 - **En-tête** : sous le nom, ▶ LISTEN · ☆ SAVE · + SUGGEST AN ARTIST, avant le premier paragraphe : on écoute sans défiler.
 - **Une seule section ARTISTS**, juste après l'en-tête :
@@ -1221,18 +1226,18 @@ Choix de Maxime : les 8 essentiels seuls puis SHOW ALL ; LISTEN de la fiche comm
 - **Menu** : ABOUT · RANDOM · CONTACT · SIGN IN. INDEX et LEGEND retirés, le logo ramène à l'accueil (proposé de le garder ; « EVERY GENRE » à la place de « GENRE » reste une idée non décidée). Connecté : ◉ et le pseudo au lieu de SIGN IN. Sur téléphone : ABOUT, RANDOM, SIGN IN ; CONTACT au pied de page.
 - **Pied de page** de chaque page : LEGAL NOTICE · ABOUT · CONTACT.
 - **Page ABOUT** `/about/` (`includes/about.php`, route `ga_info`, `S.info` côté script), sous « Every genre, every lineage. » :
-  - The project. Maxime a demandé « personal project », sans « non-commercial » ni la France ; la page légale garde « non-commercial », qui fonde l'anonymat de l'éditeur (LCEN) ;
+  - The project. Maxitriangle a demandé « personal project », sans « non-commercial » ni la France ; la page légale garde « non-commercial », qui fonde l'anonymat de l'éditeur (LCEN) ;
   - How it works : LISTEN, la carte, GENRE PAGE, SAVE et l'atlas, SUGGEST, RANDOM, les corrections ;
   - Where it comes from ;
   - How to read a glyph : les exemples dessinés de l'ancienne LEGEND, D corrigé en « MAX 8 » ;
   - un bouton OPEN THE ATLAS.
   - Côté serveur : titre, résumé et canonique propres ; lien depuis l'accueil sans script. Les anciens liens `#legend` renvoient à `/about/#how-to-read-a-glyph`.
-- Premier jet du texte rédigé par Claude (Maxime n'en avait pas) ; à faire relire.
+- Premier jet du texte rédigé par Claude (Maxitriangle n'en avait pas) ; à faire relire.
 - **Mis de côté** (« on verra plus tard ») : rendre le texte éditable dans WordPress. Idée proposée : une page WordPress d'adresse `about`, publiée, remplace le texte du code (titres de niveau 2 = parties), les glyphes et le bouton restant dessous ; les chiffres y seraient figés.
 - Banc : 107 vérifications (menu, page ABOUT avec et sans script, `#legend`, mobile).
 
 ### v0.29.0 : My atlas (point 5)
-Choix de Maxime : familles dépliables sur place ; un bouton DISCOVER ; réglages repliés en bas ; même détail sur le profil public.
+Choix de Maxitriangle : familles dépliables sur place ; un bouton DISCOVER ; réglages repliés en bas ; même détail sur le profil public.
 - **Familles** : chaque carte (bouton `data-mfam`) ouvre sous la grille un panneau qui contient :
   - le nom, le nombre de genres écoutés et à découvrir ;
   - **▶ DISCOVER WHAT I HAVEN'T HEARD** (`discover()` : les genres de la famille qui ont une chanson et ne sont pas encore entendus, mélangés, comme LISTEN ; la barre affiche « REGGAE 01/22 ») ;
@@ -1244,11 +1249,11 @@ Choix de Maxime : familles dépliables sur place ; un bouton DISCOVER ; réglage
 - Piège rencontré : une règle `display:flex` passait au-dessus de l'attribut `hidden` (toutes les familles et les réglages ouverts). Corrigé par `[hidden]{display:none}` explicite, et le banc vérifie qu'une seule famille est ouverte.
 - Banc : 109 vérifications (`openSettings()` ouvre les réglages avant les tests de compte).
 
-**Suite proposée** : mesurer comptes et suggestions un mois après v0.27.0 ; reprendre les idées mises de côté si Maxime le demande.
+**Suite proposée** : mesurer comptes et suggestions un mois après v0.27.0 ; reprendre les idées mises de côté si Maxitriangle le demande.
 
 
 ## Dons et licences (v0.30.0, 25/11/2026)
-Question de Maxime : on lui suggère un bouton de dons, avec des paliers (fonctionnalités, curation, voire un temps plein). Faut-il une structure ? Patreon suffit-il ?
+Question de Maxitriangle : on lui suggère un bouton de dons, avec des paliers (fonctionnalités, curation, voire un temps plein). Faut-il une structure ? Patreon suffit-il ?
 
 **Réponse donnée** : techniquement simple (un lien vers Ko-fi ou Liberapay, sans module intégré, donc sans cookie). Pas besoin de structure pour commencer, mais des dons réguliers sont un revenu à déclarer (bénéfices non commerciaux) ; micro-entreprise si ça grossit. Deux points ont été signalés :
 - l'anonymat de l'éditeur (LCEN, « à titre non professionnel ») tombe si le site devient un revenu régulier ;
@@ -1261,15 +1266,15 @@ Conseils : rester modeste, des paliers comme objectifs communs plutôt que des c
 - **YouTube** : ToS interdisent l'accès « by automated means (such as robots… or scrapers) » sans autorisation écrite → **nos scripts qui lisent www.youtube.com/results (`listen-tracks.py`, `genre-examples.py`) ne sont pas conformes** (problème existant, indépendant des dons). Interdit aussi : vendre de la pub ou du sponsoring sur des pages dont les vidéos sont l'attrait principal, et faire payer l'écoute. Les dons ne sont pas mentionnés. Le lecteur IFrame compte comme « YouTube API Services » : obligation de lier les conditions de YouTube et de le dire dans la politique de confidentialité (fait en v0.30.0).
 - **Deezer** : API réservée à un usage « private, personal and non-commercial ». Sans accord écrit, le site ne doit tirer « any revenue, income or other consideration… (whether through subscription, advertising or other mechanisms) » : des dons risquent d'entrer dedans. Aussi interdit : constituer une base de leurs données, métadonnées comprises (on garde titres et identifiants choisis via Deezer). Un logo Deezer visible est obligatoire (absent). **Problèmes existants.**
 
-**Plan proposé à Maxime** :
+**Plan proposé à Maxitriangle** :
 1. Fait en v0.30.0 : page légale complétée (MusicBrainz CC BY-NC-SA avec partage à l'identique des listes d'artistes, conditions de YouTube, « uses YouTube API Services »).
-2. À faire par Maxime : s'inscrire gratuitement chez MetaBrainz (https://metabrainz.org/supporters/account-type, offre « non-profit » à 0 $).
+2. À faire par Maxitriangle : s'inscrire gratuitement chez MetaBrainz (https://metabrainz.org/supporters/account-type, offre « non-profit » à 0 $).
 3. Avant tout bouton de dons : ne plus dépendre de l'API Deezer pour choisir les chansons. Garder seulement des liens de recherche Deezer, comme pour Spotify.
 4. Indépendamment des dons : trouver les vidéos YouTube autrement que par lecture des pages de recherche. Pistes : API YouTube Data (environ 100 recherches par jour au quota par défaut, quota à demander) ; liens YouTube déjà connus de Wikidata et de MusicBrainz. À creuser avant de proposer.
 5. Ensuite seulement : un bouton SUPPORT discret (pied de page, ABOUT), une section « Why support » avec des objectifs, et la page légale et le registre mis à jour.
 
 ## Tempo retiré (v0.30.0)
-Demande de Maxime : « la notion de tempo ne sert à rien sur le site, j'aimerais qu'on la retire de partout ». Retiré :
+Demande de Maxitriangle : « la notion de tempo ne sert à rien sur le site, j'aimerais qu'on la retire de partout ». Retiré :
 - les rayons du glyphe, côté script et côté serveur (`glyph.php`, images d'aperçu, favicon) ;
 - la règle B de la légende (sur ABOUT, les règles deviennent A Famille, B Profondeur, C Sous-genres, D Époque), et la phrase de la page ABOUT ;
 - la ligne TEMPO du panneau et de la fiche, la colonne BPM de la liste et le BPM du mobile ;
@@ -1279,9 +1284,9 @@ Demande de Maxime : « la notion de tempo ne sert à rien sur le site, j'aimerai
 Les colonnes restent dans `genre-import.csv` et les anciennes valeurs dans la base : elles sont ignorées.
 
 ## Dons : la mise en place (v0.30.0)
-Maxime : « on ne fera plus d'import de masse » (donc plus de lecture des pages de recherche YouTube ni d'appels à Deezer) et « il faudrait que le site devienne très très gros » avant un souci juridique ; il veut mettre les dons en avant pour financer de l'aide à la curation.
+Maxitriangle : « on ne fera plus d'import de masse » (donc plus de lecture des pages de recherche YouTube ni d'appels à Deezer) et « il faudrait que le site devienne très très gros » avant un souci juridique ; il veut mettre les dons en avant pour financer de l'aide à la curation.
 - **Accord, avec deux règles** (YouTube, Deezer, MusicBrainz) : pas de publicité ni de sponsoring, rien de réservé aux donateurs ; le site reste gratuit et identique pour tous. Si le site devient gros : remplacer les liens Deezer par des liens de recherche et revoir MusicBrainz (offre payante).
-- Choix de Maxime : **Ko-fi** ; mis en avant **partout** (menu, ABOUT, pied de page, barre de lecture, genres vides) ; **objectifs communs** sans contreparties.
+- Choix de Maxitriangle : **Ko-fi** ; mis en avant **partout** (menu, ABOUT, pied de page, barre de lecture, genres vides) ; **objectifs communs** sans contreparties.
 - `includes/support.php` : page `/support/` (route `ga_support`, `S.support` côté script) avec :
   - « Help map every genre. » ;
   - le bouton ♥ SUPPORT THE ATLAS, un lien Ko-fi dans un nouvel onglet ;
@@ -1295,4 +1300,4 @@ Maxime : « on ne fera plus d'import de masse » (donc plus de lecture des pages
   - dans la barre de lecture, après 3 chansons entendues dans la visite, une fois par semaine au plus (`ga-support-seen` dans le navigateur, déclaré), une ligne « ENJOYING THE ATLAS? IT IS MADE BY ONE PERSON: HELP ITS CURATION ♥ SUPPORT » ;
   - sur les genres sans artiste, « …or support the curation ♥ ».
 - Page légale (Ko-fi parmi les liens extérieurs, réglage local) et registre RGPD mis à jour.
-- **À faire par Maxime** : créer sa page Ko-fi, puis saisir son adresse dans Genres → Settings → Donations. Mettre à jour le montant mensuel de temps en temps.
+- **À faire par Maxitriangle** : créer sa page Ko-fi, puis saisir son adresse dans Genres → Settings → Donations. Mettre à jour le montant mensuel de temps en temps.
