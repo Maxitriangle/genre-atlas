@@ -2,7 +2,7 @@
 /**
  * Suggestions: anyone can suggest a band or an artist for a genre, from its
  * dossier ("SUGGEST A BAND OR AN ARTIST FOR THIS GENRE"). Nothing is shown
- * before Maxime approves it by hand in Suggestions; an approved artist then
+ * before Maxitriangle approves it by hand in Suggestions; an approved artist then
  * joins the genre's MORE ARTISTS list, under the name of who suggested it. A
  * suggestion is a link, on a closed list of listening platforms. Playlists,
  * suggested until v0.22.0, stay in the admin and are no longer shown.
@@ -11,7 +11,7 @@
  * emptied by WordPress after 30 days).
  *
  * Approved links are checked once a week. One that is gone is flagged in
- * Suggestions and stays on the dossier: Maxime decides what becomes of it.
+ * Suggestions and stays on the dossier: Maxitriangle decides what becomes of it.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

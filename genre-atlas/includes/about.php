@@ -2,7 +2,7 @@
 /**
  * /about/: what the atlas is, how to use it, where its data comes from and
  * how to read a glyph (the former LEGEND page). It says a personal project,
- * made by one person: neither "non-commercial" nor where they live (Maxime). The site-level /about/ is
+ * made by one person: neither "non-commercial" nor where they live (Maxitriangle). The site-level /about/ is
  * not a genre's /genre/…/about/ page: that one stays the genre's own.
  *
  * The text is written here, once: the server prints it in the page, and the

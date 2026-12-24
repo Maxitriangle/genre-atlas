@@ -1,6 +1,6 @@
 # Genre — cadrage MVP (mis à jour le 21/09/2026)
 
-## Décisions validées par Maxime
+## Décisions validées par Maxitriangle
 - **Filiation** : arbre strict, un seul parent par genre, profondeur illimitée (sous-genres de sous-genres). Les influences sont **retirées de l'interface** (carte, liste, panneau, glyphe) car elles compliquent la lecture. Le champ reste stocké dans WordPress, non affiché.
 - **Navigation mind map** : recentrage au clic. Une seule branche ouverte par niveau ; on ne voit jamais plus de deux niveaux à la fois (anneau des enfants + arc de l'enfant ouvert), plus la lignée des ancêtres à gauche et le fil d'Ariane. Un clic ouvre un nœud, un second clic (ou « CENTRE ON ») le place au centre.
 - **Débordement de l'arc** (aperçu du niveau suivant) : plafonné à 8 nœuds triés par époque, puis nœud « +N ».
@@ -20,7 +20,7 @@ Référence : pack « Micrographics Vol.1 » (fond quasi noir, monospace capital
 
 ## Grammaire des glyphes (rev. 02)
 - A · Frame : forme + couleur = famille (cercle Electronic, hexagone Rock, hexagone double Metal, etc.).
-- ~~B · Spokes : tempo, un rayon par 20 BPM.~~ Retiré en v0.30.0 (Maxime : le tempo « ne sert à rien sur le site ») : plus de rayons, plus de TEMPO ni de BPM nulle part.
+- ~~B · Spokes : tempo, un rayon par 20 BPM.~~ Retiré en v0.30.0 (Maxitriangle : le tempo « ne sert à rien sur le site ») : plus de rayons, plus de TEMPO ni de BPM nulle part.
 - C · Rings : profondeur, un anneau par niveau sous la famille.
 - D · Orbit nodes : sous-genres directs (max 8).
 - E · Outer arc : époque, balayage horaire 1850 → aujourd'hui (pointillé = traditionnel).
@@ -63,7 +63,7 @@ Conclusion : Wikidata fournit le squelette (noms, identifiants, environ 55 % des
 
 ## Décisions d'import (21/09/2026)
 - Périmètre : uniquement les genres Wikidata ayant un identifiant MusicBrainz (environ 2 100).
-- Multi-parents : choix **automatique, sans relecture** par Maxime. Règle : on remonte au plus proche ancêtre reconnu, on écarte les parents géographiques et les parents déjà ancêtres d'un autre candidat, puis on préfère le parent dont le nom recoupe celui de l'enfant (acid house → house music), puis le plus profond, puis le plus documenté. Petite table de corrections pour les inversions connues (jungle → breakbeat hardcore, drum and bass → jungle).
+- Multi-parents : choix **automatique, sans relecture** par Maxitriangle. Règle : on remonte au plus proche ancêtre reconnu, on écarte les parents géographiques et les parents déjà ancêtres d'un autre candidat, puis on préfère le parent dont le nom recoupe celui de l'enfant (acid house → house music), puis le plus profond, puis le plus documenté. Petite table de corrections pour les inversions connues (jungle → breakbeat hardcore, drum and bass → jungle).
 - Données manquantes : les genres sans année sont publiés quand même ; le glyphe se dessine sans arc d'époque et s'enrichit au fil de la curation.
 
 ## Fichier d'import Electronic
@@ -87,10 +87,10 @@ Maquette : https://claude.ai/artifact/3dzMxxCMFJxLS3zxYeVxAX (Alternative Rock, 
 - **Ouverture** : plein écran par-dessus la carte, avec sa propre adresse (partageable, indexée) ; le bouton retour du navigateur la referme et rend la carte dans son état. Une fiche par genre ; les groupes éditoriaux n'en ont pas.
 - **Glyphe** : petit cartouche (112 px) sans repères de lecture ; les informations de la fiche passent avant.
 - **Grille** : le bloc du haut suit la même grille que toutes les sections (colonne de 220 px à gauche pour le glyphe ou l'icône, contenu à droite), donc tout part de la même ligne verticale.
-- **Artistes, méthode retenue (option 1)** : Claude choisit au plus 8 artistes par genre dans les candidats Wikidata, Maxime relit un tableau par lot. Premier lot : les 15 tuiles et leurs sous-genres directs.
+- **Artistes, méthode retenue (option 1)** : Claude choisit au plus 8 artistes par genre dans les candidats Wikidata, Maxitriangle relit un tableau par lot. Premier lot : les 15 tuiles et leurs sous-genres directs.
 - **Bouton** : dans le panneau, **au-dessus** de « CENTRE ON », en plein, parce qu'il existe sur tous les genres (feuilles comprises) et garde donc toujours la même place ; « CENTRE ON » passe en contour. Libellé proposé : OPEN DOSSIER.
-- **Description** : premier paragraphe de l'article Wikipédia anglais, source et licence (CC BY-SA) citées, remplaçable par un texte de Maxime dans WordPress.
-- **Key artists** : 8 au plus (la règle de l'anneau), triés A→Z, proposés depuis Wikidata (P136) et corrigeables. Constat : trier sur la seule notoriété (nombre de liens Wikimédia) donne de mauvais résultats (Milla Jovovich, Yoko Ono, membres en doublon de leur groupe ; Maroon 5 et Tokio Hotel remontent, Radiohead et Pixies manquent). Il faudra un meilleur signal, à trancher. La sélection de la maquette, validée par Maxime, a été faite à la main par Claude dans la liste Wikidata des groupes classés « alternative rock » : elle ne sort pas d'un calcul et ne se reproduira pas toute seule.
+- **Description** : premier paragraphe de l'article Wikipédia anglais, source et licence (CC BY-SA) citées, remplaçable par un texte de Maxitriangle dans WordPress.
+- **Key artists** : 8 au plus (la règle de l'anneau), triés A→Z, proposés depuis Wikidata (P136) et corrigeables. Constat : trier sur la seule notoriété (nombre de liens Wikimédia) donne de mauvais résultats (Milla Jovovich, Yoko Ono, membres en doublon de leur groupe ; Maroon 5 et Tokio Hotel remontent, Radiohead et Pixies manquent). Il faudra un meilleur signal, à trancher. La sélection de la maquette, validée par Maxitriangle, a été faite à la main par Claude dans la liste Wikidata des groupes classés « alternative rock » : elle ne sort pas d'un calcul et ne se reproduira pas toute seule.
 - **Photos** : Wikimedia Commons uniquement (licence libre), tramées en 1 bit et colorées dans la teinte de la famille (masque PNG d'environ 2 Ko), photographe et licence toujours crédités. Les photos de Spotify et Deezer sont écartées (droits, retouche interdite). Commons limite fortement les requêtes (429, « robot policy ») : récupérer les vignettes à la taille standard 330 px, lentement, avec un User-Agent identifié.
 - **Écoute** : service non choisi (Deezer, Spotify ou YouTube). Principe retenu dans la maquette : un seul lecteur par fiche, un morceau par artiste ; un clic sur un artiste lance son morceau.
 - **Données** : préparées par la chaîne `data/` et importées, jamais chargées en direct chez le visiteur. L'artiste deviendra un contenu à part entière (CPT `artist`), une photo stockée une fois pour plusieurs genres.

@@ -82,7 +82,7 @@ function genre_atlas_plugin_info( $result, $action, $args ) {
 		'name'          => 'Genre Atlas',
 		'slug'          => 'genre-atlas',
 		'version'       => $release ? $release['version'] : GENRE_ATLAS_VERSION,
-		'author'        => 'Maxime',
+		'author'        => 'Maxitriangle',
 		'homepage'      => 'https://github.com/' . GENRE_ATLAS_REPO,
 		'last_updated'  => $release ? $release['date'] : '',
 		'download_link' => $release ? $release['package'] : '',

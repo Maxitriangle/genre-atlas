@@ -5,7 +5,7 @@ Many silent genres are traditions or forms (oberek, gamelan degung, Mozarabic
 chant, capriccio) that one recognises by a piece rather than by a name, so
 they have no key artist to lend them a song. For each of them, YouTube is
 searched for the genre's own name, and up to three videos are kept, in
-YouTube's order, as candidates. Nothing is shown on the site before Maxime
+YouTube's order, as candidates. Nothing is shown on the site before Maxitriangle
 accepts one, in WordPress (Genres > Listening examples); a rejected video
 makes way for the next.
 
