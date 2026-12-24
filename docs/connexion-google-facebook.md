@@ -1,6 +1,6 @@
 # Connexion avec Google et Facebook : créer les clés
 
-À faire par Maxime, une fois la v0.21.0 installée. Les boutons « CONTINUE WITH GOOGLE » et « CONTINUE WITH FACEBOOK » n'apparaissent sur `/my-atlas/` que lorsque les deux clés du service sont collées dans **WordPress → Genres → Settings**, rubrique « Accounts ». Les clés ne se donnent jamais dans une conversation : elles se collent directement dans WordPress.
+À faire par Maxitriangle, une fois la v0.21.0 installée. Les boutons « CONTINUE WITH GOOGLE » et « CONTINUE WITH FACEBOOK » n'apparaissent sur `/my-atlas/` que lorsque les deux clés du service sont collées dans **WordPress → Genres → Settings**, rubrique « Accounts ». Les clés ne se donnent jamais dans une conversation : elles se collent directement dans WordPress.
 
 L'écran Settings affiche aussi les adresses à recopier ci-dessous, déjà calculées pour le site.
 

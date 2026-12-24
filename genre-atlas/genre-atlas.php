@@ -5,7 +5,7 @@
  * Version: 0.30.0
  * Requires at least: 6.2
  * Requires PHP: 7.4
- * Author: Maxime
+ * Author: Maxitriangle
  * Update URI: https://github.com/Maxitriangle/genre-atlas
  * Text Domain: genre-atlas
  */

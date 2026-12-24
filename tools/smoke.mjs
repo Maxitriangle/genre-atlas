@@ -1176,7 +1176,7 @@ try {
 	await admin.goto( `${ BASE }/wp-admin/edit.php?post_type=genre`, { waitUntil: 'networkidle' } );
 	// With a complete import file no branch is left without groups, so the
 	// stale-data warning must stay silent. It is the only thing that tells
-	// Maxime his CSV is older than his plugin.
+	// Maxitriangle his CSV is older than his plugin.
 	const warn = await admin.locator( '.notice-warning', { hasText: /no group/i } ).count();
 	check( 'admin : aucun avertissement de groupes manquants', warn === 0, warn ? `${ warn } avertissement(s)` : '' );
 	const importLink = admin.locator( 'a', { hasText: /import/i } ).first();
@@ -1270,7 +1270,7 @@ try {
 		await admin.locator( '[data-showall]' ).click( { timeout: 10000 } ).catch( () => {} );
 		await admin.waitForSelector( '.ga-more-list .ga-mart', { timeout: 10000 } );
 		const still = await admin.locator( '.ga-mart', { hasText: goneName } ).count();
-		check( 'liens : un lien signale reste sur la fiche, la decision revient a Maxime', still === 1 );
+		check( 'liens : un lien signale reste sur la fiche, la decision revient a Maxitriangle', still === 1 );
 	}
 	// 9c. Listening examples: test-local.sh proposed two made-up videos for a
 	// genre with no key artist. Nothing shows before a decision; a rejected

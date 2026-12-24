@@ -331,7 +331,7 @@
     busy = true; fade.style.opacity = 1; held = []; lock = true;
     setTimeout(function () {
       // A place that cannot be built says why, instead of leaving the screen black.
-      try { fn(); } catch (err) { say({ text: 'Something went wrong while opening this place: ' + (err && err.message || err) + '. Please send this message to Maxime.' }); }
+      try { fn(); } catch (err) { say({ text: 'Something went wrong while opening this place: ' + (err && err.message || err) + '. Please send this message to Maxitriangle.' }); }
       fade.style.opacity = 0; setTimeout(function () { busy = false; }, 200);
     }, 260);
   }

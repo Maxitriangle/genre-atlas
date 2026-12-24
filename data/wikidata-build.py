@@ -236,7 +236,7 @@ if os.path.exists(_lf):
     sys.stderr.write('introductions Wikipedia : %d genres\n' % len(leads))
 
 # Listening examples proposed for the silent genres by genre-examples.py:
-# YouTube videos Maxime accepts or rejects in WordPress, one at a time.
+# YouTube videos Maxitriangle accepts or rejects in WordPress, one at a time.
 examples = {}
 _ef = os.path.join(HERE, 'genre-examples.csv')
 if os.path.exists(_ef):
